@@ -1,0 +1,2972 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#E7D6D7" />
+  <title>MeTrip Taiwan 謐旅行程服務｜每一趟移動，都值得被安穩對待</title>
+  <meta name="description" content="MeTrip Taiwan 謐旅行程服務（metriptw.com）嚴選交通預約管家與專業交通服務媒合團隊。提供 24H 桃園機場專車接送、演唱會應援專車媒合、Me-Time 獨旅散心與商務禮賓純附駕時租用車服務。" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    input[type="date"],
+    input[type="time"] {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .metrip-site {
+      --mt-morandi-bg: #E7D6D7;
+      --mt-morandi-soft: #F0E4E4;
+      --mt-morandi-deep: #D8C2C4;
+      --mt-rose: #8D5E64;
+      --mt-rose-hover: #7A4F55;
+      --mt-gold: #C8A96E;
+      --mt-gold-ink: #8A6E3B;
+      --mt-ivory: #F8F6F0;
+      --mt-paper: #FDFCF9;
+      --mt-ink: #382629;
+      --mt-muted: #6D585C;
+      font-family: "Noto Sans TC", "PingFang TC", "Hiragino Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--mt-ivory);
+      color: var(--mt-ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-editorial {
+      font-family: "Noto Serif TC", "Songti TC", "STSong", "PMingLiU", Georgia, "Times New Roman", serif;
+    }
+
+    .font-en-luxury {
+      font-family: "Cormorant Garamond", "Didot", "Bodoni MT", Georgia, serif;
+    }
+
+    /* Soft airy Light Morandi Pink boutique surfaces */
+    .surface-morandi-hero {
+      background-color: #E7D6D7;
+      background-image:
+        radial-gradient(circle at 16% 18%, rgba(253, 252, 249, 0.72) 0%, transparent 48%),
+        radial-gradient(circle at 86% 78%, rgba(200, 169, 110, 0.16) 0%, transparent 48%),
+        linear-gradient(155deg, #F1E6E6 0%, #E8D8D9 52%, #DDC9CA 100%);
+    }
+
+    .surface-morandi-band {
+      background-color: #E5D3D4;
+      background-image:
+        radial-gradient(circle at 82% 16%, rgba(253, 252, 249, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(200, 169, 110, 0.14) 0%, transparent 44%),
+        linear-gradient(165deg, #EDE0E1 0%, #E2D0D1 55%, #DAC5C7 100%);
+    }
+
+    .surface-ivory-soft {
+      background-color: #F8F6F0;
+      background-image: radial-gradient(circle at 82% 0%, rgba(231, 214, 215, 0.42) 0%, transparent 46%);
+    }
+
+    .luxury-card {
+      background-color: #FDFCF9;
+      border: 1px solid rgba(141, 94, 100, 0.18);
+      box-shadow: 0 12px 32px -18px rgba(56, 38, 41, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(200, 169, 110, 0.72);
+      box-shadow: 0 22px 42px -22px rgba(56, 38, 41, 0.18);
+    }
+
+    .voucher-frame {
+      background: linear-gradient(160deg, #F3E9E9 0%, #EADADC 54%, #DECACB 100%);
+      box-shadow: 0 24px 54px -26px rgba(56, 38, 41, 0.28);
+    }
+
+    .btn-rose {
+      background-color: #8D5E64;
+      color: #F8F6F0;
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-rose:hover {
+      background-color: #7A4F55;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -12px rgba(122, 79, 85, 0.55);
+    }
+
+    .btn-outline-boutique {
+      border: 1px solid rgba(141, 94, 100, 0.48);
+      color: #382629;
+      background-color: rgba(253, 252, 249, 0.78);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-outline-boutique:hover {
+      background-color: #FDFCF9;
+      border-color: #8A6E3B;
+      transform: translateY(-1px);
+    }
+
+    .input-boutique {
+      background-color: #F8F6F0;
+      border: 1px solid rgba(141, 94, 100, 0.26);
+      color: #382629;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-boutique:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: #8D5E64;
+      box-shadow: 0 0 0 3px rgba(141, 94, 100, 0.16);
+    }
+
+    .input-error {
+      border-color: #B44C57 !important;
+      background-color: #FFF7F7 !important;
+      box-shadow: 0 0 0 3px rgba(180, 76, 87, 0.15) !important;
+    }
+
+    .option-chip {
+      border: 1px solid rgba(141, 94, 100, 0.24);
+      background-color: #F8F6F0;
+      color: #453235;
+      transition: all 0.2s ease;
+    }
+
+    .option-chip:hover:not(:disabled) {
+      border-color: rgba(141, 94, 100, 0.65);
+      background-color: #F6EFEF;
+    }
+
+    .option-chip.is-active {
+      background-color: #8D5E64;
+      border-color: #8D5E64;
+      color: #F8F6F0;
+    }
+
+    .option-chip.is-active .chip-sub {
+      color: #F0E4E4;
+    }
+
+    .option-chip:disabled {
+      opacity: 0.46;
+      cursor: not-allowed;
+      background-color: #F1ECEB;
+    }
+
+    .option-pill {
+      border: 1px solid rgba(141, 94, 100, 0.24);
+      background-color: #FDFCF9;
+      color: #493639;
+      transition: all 0.2s ease;
+    }
+
+    .option-pill:hover {
+      border-color: #8D5E64;
+      background-color: #F7F0F0;
+    }
+
+    .option-pill.is-active {
+      background-color: #EBDCDE;
+      border-color: #8D5E64;
+      color: #382629;
+      font-weight: 600;
+    }
+
+    .lang-btn {
+      transition: all 0.2s ease;
+    }
+    .lang-btn.is-active {
+      background-color: #8D5E64;
+      color: #F8F6F0;
+      font-weight: 600;
+    }
+
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .divider-ornament::before,
+    .divider-ornament::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(166, 134, 76, 0.5), transparent);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(141, 94, 100, 0.34);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(141, 94, 100, 0.52);
+    }
+
+    .flex.hidden {
+      display: none;
+    }
+    .grid.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="metrip-site m-0 p-0 antialiased selection:bg-[#D8C2C4] selection:text-[#382629]">
+
+  <!-- Top Navigation Bar -->
+  <header id="top-nav" class="sticky top-0 z-50 bg-[#F1E6E6]/92 backdrop-blur-md border-b border-[#8D5E64]/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0">
+        <!-- Minimal Boutique Monogram -->
+        <span class="w-9 h-9 shrink-0 rounded-sm border border-[#C8A96E]/80 flex items-center justify-center bg-[#FDFCF9] text-[#8D5E64] group-hover:border-[#8D5E64] transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 17V7L12 13L20 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 17H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="12" cy="5" r="1.2" fill="#C8A96E"/>
+          </svg>
+        </span>
+        <div class="leading-tight truncate">
+          <div class="font-serif-editorial text-[#382629] text-sm sm:text-base lg:text-lg tracking-[0.08em] font-medium truncate">
+            <span class="font-en-luxury text-[#8A6E3B] tracking-[0.1em] font-semibold">MeTrip Taiwan</span>
+            <span data-i18n="brandCn" class="ml-1">謐旅行程服務</span>
+          </div>
+          <div data-i18n="navTagline" class="text-[11px] text-[#6D585C] tracking-[0.12em] truncate">metriptw.com · 嚴選交通預約管家</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm tracking-[0.06em] text-[#4C383B]" aria-label="主導覽">
+        <a href="#services" data-i18n="navServices" class="hover:text-[#8A6E3B] transition-colors whitespace-nowrap">核心服務</a>
+        <a href="#fleet-guide" data-i18n="navFleet" class="hover:text-[#8A6E3B] transition-colors whitespace-nowrap">車款與空間</a>
+        <a href="#guarantees" data-i18n="navGuarantees" class="hover:text-[#8A6E3B] transition-colors whitespace-nowrap">安心保證</a>
+        <a href="#booking" data-i18n="navBooking" class="hover:text-[#8A6E3B] transition-colors whitespace-nowrap">價格試算與預約</a>
+      </nav>
+
+      <!-- Right Controls: Language Switch + CTAs -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Bilingual ZH / EN Toggle (Always visible on Mobile & Desktop) -->
+        <div class="inline-flex items-center rounded-sm border border-[#8D5E64]/35 bg-[#FDFCF9]/85 p-0.5 text-xs" role="group" aria-label="Language Switch">
+          <button type="button" id="lang-zh-btn" onclick="setLanguage('zh')" class="lang-btn is-active px-2 sm:px-2.5 py-1 rounded-sm tracking-wider">中文</button>
+          <button type="button" id="lang-en-btn" onclick="setLanguage('en')" class="lang-btn px-2 sm:px-2.5 py-1 rounded-sm tracking-wider text-[#6D585C]">EN</button>
+        </div>
+
+        <a href="https://lin.ee/r6ybQfS" target="_blank" rel="noopener noreferrer"
+           class="hidden md:inline-flex btn-outline-boutique px-3.5 py-2 rounded-sm text-xs tracking-[0.08em] items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4 text-[#8D5E64]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+          </svg>
+          <span data-i18n="navLine">官方 LINE</span>
+        </a>
+        <a href="#booking" data-i18n="navBookBtn" class="hidden md:inline-block btn-rose px-4 py-2 rounded-sm text-xs font-medium tracking-[0.1em] whitespace-nowrap">立即試算預約</a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+                class="lg:hidden p-2 text-[#382629] hover:text-[#8D5E64] border border-[#8D5E64]/35 bg-[#FDFCF9]/70 rounded-sm">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#8D5E64]/20 bg-[#F5ECEC] px-6 py-5 space-y-4">
+      <div class="flex flex-col space-y-3 text-sm tracking-[0.06em] text-[#382629]">
+        <a href="#services" data-i18n="navServicesFull" class="mobile-nav-link py-1.5 hover:text-[#8A6E3B]">核心服務項目</a>
+        <a href="#fleet-guide" data-i18n="navFleetFull" class="mobile-nav-link py-1.5 hover:text-[#8A6E3B]">5/9 人座與行李空間</a>
+        <a href="#guarantees" data-i18n="navGuaranteesFull" class="mobile-nav-link py-1.5 hover:text-[#8A6E3B]">四大安心保證與規則</a>
+        <a href="#booking" data-i18n="navBookingFull" class="mobile-nav-link py-1.5 hover:text-[#8A6E3B]">互動式預約與價格試算</a>
+      </div>
+      <div class="pt-3 border-t border-[#8D5E64]/20 grid grid-cols-2 gap-3">
+        <a href="#booking" data-i18n="heroBtnBook" class="mobile-nav-link btn-rose text-center py-2.5 rounded-sm text-xs font-medium tracking-[0.1em]">立即互動預約</a>
+        <a href="https://lin.ee/r6ybQfS" target="_blank" rel="noopener noreferrer" data-i18n="heroBtnLineShort" class="btn-outline-boutique text-center py-2.5 rounded-sm text-xs tracking-[0.1em]">加入官方 LINE</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO -->
+  <section id="hero" class="surface-morandi-hero relative overflow-hidden text-[#382629]">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C8A96E]/55 to-transparent"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#8D5E64]/35 to-transparent"></div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Editorial Left Column -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="flex items-center gap-3">
+            <span class="h-px w-8 bg-[#8A6E3B]"></span>
+            <p class="font-en-luxury text-xs sm:text-sm tracking-[0.26em] uppercase text-[#8A6E3B] font-medium">
+              Private Transfer Concierge · Taiwan
+            </p>
+          </div>
+
+          <h1 data-i18n-html="heroTitle" class="font-serif-editorial text-3xl sm:text-5xl lg:text-[50px] font-medium leading-[1.28] tracking-[0.06em] text-[#382629]">
+            每一趟移動，<br class="hidden sm:inline" />都值得被安穩對待
+          </h1>
+
+          <p data-i18n-html="heroSub" class="text-sm sm:text-base lg:text-[17px] leading-[1.9] text-[#5F4A4D] max-w-xl">
+            MeTrip Taiwan 謐旅行程服務是您的嚴選交通預約管家與專業交通服務媒合團隊。無論是
+            <span class="text-[#382629] font-medium">24H 桃園機場專車接送</span>、
+            <span class="text-[#382629] font-medium">演唱會應援專車媒合</span>，或保有絕對隱私的
+            <span class="text-[#382629] font-medium">Me-Time 靜謐附駕用車</span>，我們以百貨專櫃般的細膩標準，提供即時透明計價與無異味質感座車。
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a href="#booking"
+               class="btn-rose px-7 py-4 rounded-sm text-sm font-medium tracking-[0.12em] inline-flex items-center justify-center gap-2.5">
+              <span data-i18n="heroBtnBook">立即互動預約與試算</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+
+            <a href="https://lin.ee/r6ybQfS" target="_blank" rel="noopener noreferrer"
+               class="btn-outline-boutique px-7 py-4 rounded-sm text-sm font-medium tracking-[0.1em] inline-flex items-center justify-center gap-2.5">
+              <svg class="w-4 h-4 text-[#8D5E64]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+              </svg>
+              <span data-i18n="heroBtnLine">加入官方 LINE 諮詢</span>
+            </a>
+          </div>
+
+          <!-- Quiet Luxury Proof Bar -->
+          <div class="pt-6 border-t border-[#8D5E64]/25 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
+            <div>
+              <div class="font-en-luxury text-2xl sm:text-3xl text-[#7A4F55] font-semibold tracking-wide">24H</div>
+              <div data-i18n="stat1" class="text-xs text-[#6D585C] mt-0.5 tracking-wider">全時段預約制</div>
+            </div>
+            <div class="border-l border-[#8D5E64]/20 pl-4 sm:pl-6">
+              <div class="font-en-luxury text-2xl sm:text-3xl text-[#7A4F55] font-semibold tracking-wide">100%</div>
+              <div data-i18n="stat2" class="text-xs text-[#6D585C] mt-0.5 tracking-wider">合法職業駕駛</div>
+            </div>
+            <div class="border-l border-[#8D5E64]/20 pl-4 sm:pl-6">
+              <div class="font-en-luxury text-2xl sm:text-3xl text-[#8A6E3B] font-semibold tracking-wide">NT$100</div>
+              <div data-i18n="stat3" class="text-xs text-[#6D585C] mt-0.5 tracking-wider">機場雙向現折</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boutique Concierge Directory Card (Right Column) -->
+        <div class="lg:col-span-5">
+          <div class="relative p-1.5 border border-[#C8A96E]/65 rounded-sm bg-[#FDFCF9]/55 shadow-sm">
+            <div class="border border-[#8D5E64]/20 rounded-sm bg-[#FDFCF9]/92 p-6 sm:p-8 space-y-6">
+              <div class="flex items-center justify-between border-b border-[#8D5E64]/15 pb-4">
+                <div>
+                  <p class="font-en-luxury text-[11px] tracking-[0.24em] uppercase text-[#8A6E3B] font-medium">Concierge Menu</p>
+                  <h2 data-i18n="menuTitle" class="font-serif-editorial text-lg tracking-[0.08em] text-[#382629] mt-0.5">選擇您的專屬移動場景</h2>
+                </div>
+                <span class="text-xs text-[#8D5E64] tracking-[0.12em] font-en-luxury">NO. 01–03</span>
+              </div>
+
+              <!-- Quick-Select Service Rows -->
+              <div class="space-y-3">
+                <button type="button" onclick="quickSelectService('airport')"
+                        class="w-full text-left group p-4 rounded-sm border border-[#8D5E64]/18 bg-[#F8F6F0] hover:border-[#C8A96E] hover:bg-[#F5ECEC] transition-all">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-base" aria-hidden="true">✈️</span>
+                        <span data-i18n="menuS1Title" class="font-serif-editorial text-sm sm:text-base tracking-[0.05em] text-[#382629] group-hover:text-[#7A4F55] transition-colors font-medium">桃園機場專車接送</span>
+                      </div>
+                      <p data-i18n="menuS1Desc" class="text-xs text-[#6D585C] mt-1.5 leading-relaxed">桃園 NT$900 起・雙北 NT$1,200 起・雙向現折 NT$100</p>
+                    </div>
+                    <span class="text-[#8A6E3B] text-sm mt-1 group-hover:translate-x-1 transition-transform">→</span>
+                  </div>
+                </button>
+
+                <button type="button" onclick="quickSelectService('concert')"
+                        class="w-full text-left group p-4 rounded-sm border border-[#8D5E64]/18 bg-[#F8F6F0] hover:border-[#C8A96E] hover:bg-[#F5ECEC] transition-all">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-base" aria-hidden="true">🎤</span>
+                        <span data-i18n="menuS2Title" class="font-serif-editorial text-sm sm:text-base tracking-[0.05em] text-[#382629] group-hover:text-[#7A4F55] transition-colors font-medium">演唱會／大型活動應援專車</span>
+                      </div>
+                      <p data-i18n="menuS2Desc" class="text-xs text-[#6D585C] mt-1.5 leading-relaxed">拼車 NT$300/人起・包車第 8 人免費・散場免費等 60 分</p>
+                    </div>
+                    <span class="text-[#8A6E3B] text-sm mt-1 group-hover:translate-x-1 transition-transform">→</span>
+                  </div>
+                </button>
+
+                <button type="button" onclick="quickSelectService('metime')"
+                        class="w-full text-left group p-4 rounded-sm border border-[#8D5E64]/18 bg-[#F8F6F0] hover:border-[#C8A96E] hover:bg-[#F5ECEC] transition-all">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-base" aria-hidden="true">🌿</span>
+                        <span data-i18n="menuS3Title" class="font-serif-editorial text-sm sm:text-base tracking-[0.05em] text-[#382629] group-hover:text-[#7A4F55] transition-colors font-medium">Me-Time 獨旅散心／商務禮賓</span>
+                      </div>
+                      <p data-i18n="menuS3Desc" class="text-xs text-[#6D585C] mt-1.5 leading-relaxed">純附駕時租 4H 起・NT$600/時起・Silent Ride 零尬聊</p>
+                    </div>
+                    <span class="text-[#8A6E3B] text-sm mt-1 group-hover:translate-x-1 transition-transform">→</span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between text-xs text-[#6D585C]">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#8D5E64]"></span>
+                  <span data-i18n="menuFootnote">公開透明計價・即時試算</span>
+                </span>
+                <span class="font-en-luxury tracking-[0.14em] text-[#8A6E3B] font-medium">SILENT RIDE READY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CORE SERVICES -->
+  <section id="services" class="surface-ivory-soft py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Section Header -->
+      <div class="max-w-2xl mx-auto text-center space-y-3 mb-14 lg:mb-16">
+        <p class="font-en-luxury text-xs sm:text-sm tracking-[0.28em] uppercase text-[#8A6E3B]">Curated Services</p>
+        <h2 data-i18n="servicesHeading" class="font-serif-editorial text-2xl sm:text-4xl text-[#382629] tracking-[0.08em] font-medium">三大嚴選核心服務</h2>
+        <div class="divider-ornament max-w-[180px] mx-auto pt-1">
+          <span class="text-[#C8A96E] text-[10px]">◆</span>
+        </div>
+        <p data-i18n="servicesIntro" class="text-sm sm:text-base text-[#6D585C] leading-relaxed pt-2">
+          從清晨四點的航廈送機、萬人散場後的從容離場，到留給自己的一段靜謐時光，MeTrip Taiwan 謐旅行程服務為您細心把關每一公里。
+        </p>
+      </div>
+
+      <!-- 3 Service Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <!-- Service 1: Airport -->
+        <article class="luxury-card rounded-sm p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-5 border-b border-[#8D5E64]/15 gap-2">
+              <span class="font-en-luxury text-xs tracking-[0.22em] text-[#8A6E3B]">SERVICE 01</span>
+              <span data-i18n="s1Badge" class="text-xs px-2.5 py-1 rounded-sm bg-[#8D5E64] text-[#F8F6F0] tracking-wider">雙向現折 NT$ 100</span>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3">
+              <span class="w-11 h-11 shrink-0 rounded-sm bg-[#F1E6E6] border border-[#8D5E64]/25 flex items-center justify-center text-xl" aria-hidden="true">✈️</span>
+              <div>
+                <h3 data-i18n="s1Title" class="font-serif-editorial text-xl text-[#382629] tracking-[0.05em] font-medium">桃園機場專車接送</h3>
+                <p data-i18n="s1Sub" class="text-xs text-[#8A6E3B] tracking-[0.08em] mt-0.5">24H 預約制 · 全台分區透明定價</p>
+              </div>
+            </div>
+
+            <p data-i18n="s1Desc" class="mt-5 text-sm text-[#6D585C] leading-[1.85]">
+              桃園 NT$900 起、雙北市區 NT$1,200 起，涵蓋全台各縣市。全時段專人預約媒合，依同行人數與 28 吋大型行李需求安排 5 人座或 9 人座座車。
+            </p>
+
+            <ul class="mt-6 space-y-2.5 text-sm text-[#382629]">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#C8A96E] mt-0.5">✦</span>
+                <span data-i18n-html="s1Li1"><strong>送機＋接機雙向預約</strong>，總價立即現折 <strong>NT$ 100</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#C8A96E] mt-0.5">✦</span>
+                <span data-i18n-html="s1Li2"><strong>接機落地免費等 90 分</strong>（超時每 30 分 +NT$300）；<strong>送機免費等 15 分</strong>（超時每 15 分 +NT$100）</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#C8A96E] mt-0.5">✦</span>
+                <span data-i18n-html="s1Li3">安全座椅／增高墊 <strong>+NT$100/張</strong>、舉牌接機服務 <strong>+NT$200</strong>，全項事前透明</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-[#8D5E64]/15 flex items-center justify-between gap-3">
+            <a href="#fleet-guide" data-i18n="s1Link" class="text-xs text-[#6D585C] underline underline-offset-4 hover:text-[#382629]">查看行李空間指南</a>
+            <button type="button" onclick="quickSelectService('airport')"
+                    class="btn-rose px-4 py-2.5 rounded-sm text-xs tracking-[0.08em] inline-flex items-center gap-1.5">
+              <span data-i18n="s1Btn">試算機場專車</span>
+              <span>→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Service 2: Concert -->
+        <article class="luxury-card rounded-sm p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-5 border-b border-[#8D5E64]/15 gap-2">
+              <span class="font-en-luxury text-xs tracking-[0.22em] text-[#8A6E3B]">SERVICE 02</span>
+              <span data-i18n="s2Badge" class="text-xs px-2.5 py-1 rounded-sm bg-[#F1E6E6] text-[#422F32] border border-[#8D5E64]/30 tracking-wider">包車第 8 人免費</span>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3">
+              <span class="w-11 h-11 shrink-0 rounded-sm bg-[#F1E6E6] border border-[#8D5E64]/25 flex items-center justify-center text-xl" aria-hidden="true">🎤</span>
+              <div>
+                <h3 data-i18n="s2Title" class="font-serif-editorial text-xl text-[#382629] tracking-[0.05em] font-medium">演唱會／大型活動應援專車</h3>
+                <p data-i18n="s2Sub" class="text-xs text-[#8A6E3B] tracking-[0.08em] mt-0.5">北中高跨區直達 · 散場免擠候車</p>
+              </div>
+            </div>
+
+            <p data-i18n="s2Desc" class="mt-5 text-sm text-[#6D585C] leading-[1.85]">
+              專為北中南各大場館打造的跨縣市應援接駁方案，提供點對點、應援包車與 7 人發車之定點拼車，從容進場、安全返程。
+            </p>
+
+            <ul class="mt-6 space-y-2.5 text-sm text-[#382629]">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#C8A96E] mt-0.5">✦</span>
+                <span data-i18n-html="s2Li1"><strong>A. 點對點接送</strong>：北中 NT$3,600 起、北高 NT$7,200 起、中高 NT$4,800 起</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#C8A96E] mt-0.5">✦</span>
+                <span data-i18n-html="s2Li2"><strong>B. 應援包車（9人座）</strong>：依場次不分時數、<strong>散場免費等 60 分</strong>、<strong>第 8 人免費</strong>（主揪回饋）</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#C8A96E] mt-0.5">✦</span>
+                <span data-i18n-html="s2Li3"><strong>C. 定點拼車（9人座・7人出發）</strong>：新竹／台中／台北／高雄車站直達，<strong>NT$300–1,000／人</strong></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-[#8D5E64]/15 flex items-center justify-between gap-3">
+            <span data-i18n="s2Note" class="text-xs text-[#6D585C]">涵蓋北高各大場館</span>
+            <button type="button" onclick="quickSelectService('concert')"
+                    class="btn-rose px-4 py-2.5 rounded-sm text-xs tracking-[0.08em] inline-flex items-center gap-1.5">
+              <span data-i18n="s2Btn">試算應援專車</span>
+              <span>→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Service 3: Me-Time -->
+        <article class="luxury-card rounded-sm p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-5 border-b border-[#8D5E64]/15 gap-2">
+              <span class="font-en-luxury text-xs tracking-[0.22em] text-[#8A6E3B]">SERVICE 03</span>
+              <span data-i18n="s3Badge" class="text-xs px-2.5 py-1 rounded-sm bg-[#F1E6E6] text-[#422F32] border border-[#8D5E64]/30 tracking-wider">Silent Ride 可選</span>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3">
+              <span class="w-11 h-11 shrink-0 rounded-sm bg-[#F1E6E6] border border-[#8D5E64]/25 flex items-center justify-center text-xl" aria-hidden="true">🌿</span>
+              <div>
+                <h3 data-i18n="s3Title" class="font-serif-editorial text-xl text-[#382629] tracking-[0.05em] font-medium">Me-Time 獨旅散心／商務禮賓</h3>
+                <p data-i18n="s3Sub" class="text-xs text-[#8A6E3B] tracking-[0.08em] mt-0.5">純附駕時租用車 · 4 小時起算</p>
+              </div>
+            </div>
+
+            <p data-i18n-html="s3Desc" class="mt-5 text-sm text-[#6D585C] leading-[1.85]">
+              嚴守<strong>「純附駕時租用車」</strong>定位，單純提供高品質座車與合法職業駕駛依約定時段接送與待命，不包裝為旅行社套裝行程或導覽產品。
+            </p>
+
+            <ul class="mt-6 space-y-2.5 text-sm text-[#382629]">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#C8A96E] mt-0.5">✦</span>
+                <span data-i18n-html="s3Li1"><strong>透明時計費率</strong>：4 小時起算，5 人座 <strong>NT$600／時</strong>、9 人座 <strong>NT$700／時</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#C8A96E] mt-0.5">✦</span>
+                <span data-i18n-html="s3Li2"><strong>跨縣市彈性移動</strong>：跨區費以縣市為基準，每跨一區加收 <strong>NT$200</strong> 於總價</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#C8A96E] mt-0.5">✦</span>
+                <span data-i18n-html="s3Li3">支援<strong>「全車零尬聊 Silent Ride」</strong>，適合獨自放空或商務多點拜訪</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-[#8D5E64]/15 flex items-center justify-between gap-3">
+            <span data-i18n="s3Note" class="text-xs text-[#6D585C]">純附駕時租・非旅遊套裝</span>
+            <button type="button" onclick="quickSelectService('metime')"
+                    class="btn-rose px-4 py-2.5 rounded-sm text-xs tracking-[0.08em] inline-flex items-center gap-1.5">
+              <span data-i18n="s3Btn">試算時租用車</span>
+              <span>→</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Fleet & 28-inch Luggage Space Interactive Guide -->
+      <div id="fleet-guide" class="mt-14 lg:mt-16 rounded-sm bg-[#FDFCF9] border border-[#8D5E64]/20 p-6 sm:p-9 lg:p-10 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-6 border-b border-[#8D5E64]/15">
+          <div>
+            <p class="font-en-luxury text-xs tracking-[0.24em] uppercase text-[#8A6E3B]">Fleet &amp; Luggage Capacity</p>
+            <h3 data-i18n="fleetHeading" class="font-serif-editorial text-xl sm:text-2xl text-[#382629] tracking-[0.06em] mt-1">
+              5 人座轎車 ／ 9 人座寬敞休旅車・28 吋行李箱空間說明
+            </h3>
+          </div>
+          <div class="inline-flex rounded-sm border border-[#8D5E64]/22 bg-[#F6EFEF] p-1 self-start md:self-auto" role="tablist" aria-label="Fleet Switcher">
+            <button type="button" id="tab-sedan" onclick="switchFleetTab('sedan')" role="tab" aria-selected="true"
+                    data-i18n="fleetTabSedan" class="px-4 py-2 text-xs sm:text-sm rounded-sm tracking-[0.06em] transition-all bg-[#8D5E64] text-[#F8F6F0] font-medium">
+              5 人座質感轎車
+            </button>
+            <button type="button" id="tab-mpv" onclick="switchFleetTab('mpv')" role="tab" aria-selected="false"
+                    data-i18n="fleetTabMpv" class="px-4 py-2 text-xs sm:text-sm rounded-sm tracking-[0.06em] transition-all text-[#6D585C] hover:text-[#382629]">
+              9 人座寬敞休旅車
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Fleet Content -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 bg-[#F6EFEF] border border-[#8D5E64]/25 rounded-sm p-6 flex flex-col items-center justify-center">
+            <div id="fleet-svg-container" class="w-full max-w-[320px]"></div>
+            <p id="fleet-svg-caption" class="text-xs text-[#6D585C] tracking-[0.04em] mt-4 text-center"></p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <h4 id="fleet-title" class="font-serif-editorial text-2xl text-[#382629] tracking-[0.06em]"></h4>
+              <span id="fleet-badge" class="text-xs px-2.5 py-1 rounded-sm bg-[#F1E6E6] text-[#382629] border border-[#8D5E64]/30"></span>
+            </div>
+
+            <p id="fleet-desc" class="text-sm sm:text-[15px] text-[#6D585C] leading-[1.85]"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-sm bg-[#F8F6F0] border border-[#8D5E64]/18">
+                <div data-i18n="fleetLblPax" class="text-xs text-[#8A6E3B] tracking-[0.08em]">建議乘客人數</div>
+                <div id="fleet-pax" class="font-serif-editorial text-lg text-[#382629] mt-1 font-medium"></div>
+              </div>
+              <div class="p-4 rounded-sm bg-[#F8F6F0] border border-[#8D5E64]/18">
+                <div data-i18n="fleetLblLug28" class="text-xs text-[#8A6E3B] tracking-[0.08em]">28 吋大行李箱</div>
+                <div id="fleet-luggage28" class="font-serif-editorial text-lg text-[#382629] mt-1 font-medium"></div>
+              </div>
+              <div class="p-4 rounded-sm bg-[#F8F6F0] border border-[#8D5E64]/18">
+                <div data-i18n="fleetLblCarry" class="text-xs text-[#8A6E3B] tracking-[0.08em]">隨身／登機包</div>
+                <div id="fleet-carryon" class="font-serif-editorial text-lg text-[#382629] mt-1 font-medium"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-sm bg-[#F6EFEF] border-l-2 border-[#C8A96E] text-xs sm:text-sm text-[#382629] leading-relaxed">
+              <strong data-i18n="fleetTipPrefix" class="text-[#543E42]">管家空間建議：</strong>
+              <span id="fleet-tip"></span>
+            </div>
+
+            <div class="pt-1">
+              <button type="button" id="fleet-book-btn" onclick="selectVehicleAndScroll()"
+                      class="btn-rose px-5 py-3 rounded-sm text-xs sm:text-sm tracking-[0.08em] inline-flex items-center gap-2">
+                <span data-i18n="fleetBookBtn">以此車款試算與預約</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FOUR ASSURANCES & TRANSPARENT POLICIES -->
+  <section id="guarantees" class="surface-morandi-band text-[#382629] py-20 lg:py-28 border-y border-[#8D5E64]/20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Header -->
+      <div class="max-w-2xl mx-auto text-center space-y-3 mb-14">
+        <p class="font-en-luxury text-xs sm:text-sm tracking-[0.28em] uppercase text-[#8A6E3B] font-medium">Our Standards &amp; Policies</p>
+        <h2 data-i18n="guaranteesHeading" class="font-serif-editorial text-2xl sm:text-4xl text-[#382629] tracking-[0.08em] font-medium">四大安心保證與透明預約規則</h2>
+        <div class="divider-ornament max-w-[180px] mx-auto pt-1">
+          <span class="text-[#8A6E3B] text-[10px]">◆</span>
+        </div>
+        <p data-i18n="guaranteesIntro" class="text-sm sm:text-base text-[#614C4F] leading-relaxed pt-2">
+          每一次派車媒合，都代表您對 MeTrip Taiwan 謐旅行程服務的信任。我們將安全、潔淨與透明計價寫入每一份預約標準。
+        </p>
+      </div>
+
+      <!-- 4 Assurances Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 sm:p-7 rounded-sm border border-[#8D5E64]/22 bg-[#FDFCF9]/88 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-en-luxury text-2xl text-[#8A6E3B] font-medium">01</span>
+              <svg class="w-6 h-6 text-[#8D5E64]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="g1Title" class="font-serif-editorial text-lg tracking-[0.05em] text-[#382629] font-medium">合法職業駕照駕駛</h3>
+            <p data-i18n="g1Desc" class="mt-3 text-sm text-[#685256] leading-[1.85]">
+              全數媒合持有合法職業駕照之嚴選駕駛，審核良民證與優良駕駛紀錄，重視準時、禮貌與平穩行車節奏。
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-7 rounded-sm border border-[#8D5E64]/22 bg-[#FDFCF9]/88 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-en-luxury text-2xl text-[#8A6E3B] font-medium">02</span>
+              <svg class="w-6 h-6 text-[#8D5E64]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="g2Title" class="font-serif-editorial text-lg tracking-[0.05em] text-[#382629] font-medium">完整乘客責任險</h3>
+            <p data-i18n="g2Desc" class="mt-3 text-sm text-[#685256] leading-[1.85]">
+              每趟媒合車輛皆核對具備法定與完整乘客責任險保障，不論長途跨縣市或深夜機場接送，安全絕不妥協。
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-7 rounded-sm border border-[#8D5E64]/22 bg-[#FDFCF9]/88 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-en-luxury text-2xl text-[#8A6E3B] font-medium">03</span>
+              <svg class="w-6 h-6 text-[#8D5E64]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="g3Title" class="font-serif-editorial text-lg tracking-[0.05em] text-[#382629] font-medium">嚴格禁菸無異味</h3>
+            <p data-i18n="g3Desc" class="mt-3 text-sm text-[#685256] leading-[1.85]">
+              車室嚴格落實全面禁菸，杜絕菸味與刺鼻香精，出車前確實整理內裝與通風清潔，維持清新舒適氛圍。
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-7 rounded-sm border border-[#8D5E64]/22 bg-[#FDFCF9]/88 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-en-luxury text-2xl text-[#8A6E3B] font-medium">04</span>
+              <svg class="w-6 h-6 text-[#8D5E64]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="g4Title" class="font-serif-editorial text-lg tracking-[0.05em] text-[#382629] font-medium">事前透明報價</h3>
+            <p data-i18n="g4Desc" class="mt-3 text-sm text-[#685256] leading-[1.85]">
+              公開分區與時計費率，山區加成、跨縣市費、安全座椅與超時等待規則全數事前列明，絕無隱藏費用。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Important Policy Commitments -->
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 24H Refund / Reschedule Policy -->
+        <div class="p-7 sm:p-8 rounded-sm border border-[#C8A96E]/60 bg-[#F8F6F0]/95 shadow-sm">
+          <div class="flex items-center gap-3 pb-4 border-b border-[#8D5E64]/18">
+            <span class="w-9 h-9 shrink-0 rounded-sm border border-[#C8A96E]/65 bg-[#F3E9E9] flex items-center justify-center text-[#8D5E64]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </span>
+            <div>
+              <p class="font-en-luxury text-[11px] tracking-[0.22em] uppercase text-[#8A6E3B]">Cancellation &amp; Waiting Policy</p>
+              <h3 data-i18n="p1Title" class="font-serif-editorial text-lg tracking-[0.05em] text-[#382629] font-medium">24H 彈性退改與等待費說明</h3>
+            </div>
+          </div>
+          <ul class="mt-5 space-y-3 text-sm text-[#614C4F] leading-[1.8]">
+            <li class="flex items-start gap-2.5">
+              <span class="text-[#8A6E3B] mt-1 text-xs">◆</span>
+              <span data-i18n-html="p1Li1"><strong class="text-[#382629]">用車 24 小時前通知：</strong>於官方 LINE 提出時間／地點變更或取消，享免費調整或全額退費；24 小時內異動依派車調度進度透明說明。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-[#8A6E3B] mt-1 text-xs">◆</span>
+              <span data-i18n-html="p1Li2"><strong class="text-[#382629]">超時等待規則：</strong>接機自飛機實際落地免費等 <strong>90 分鐘</strong>（超時每 30 分 +NT$300）；送機免費等 <strong>15 分鐘</strong>（超時每 15 分 +NT$100）；演唱會應援包車散場免費等 <strong>60 分鐘</strong>。</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Proactive Flight Tracking Commitment -->
+        <div class="p-7 sm:p-8 rounded-sm border border-[#C8A96E]/60 bg-[#F8F6F0]/95 shadow-sm">
+          <div class="flex items-center gap-3 pb-4 border-b border-[#8D5E64]/18">
+            <span class="w-9 h-9 shrink-0 rounded-sm border border-[#C8A96E]/65 bg-[#F3E9E9] flex items-center justify-center text-[#8D5E64]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+              </svg>
+            </span>
+            <div>
+              <p class="font-en-luxury text-[11px] tracking-[0.22em] uppercase text-[#8A6E3B]">Proactive Flight Monitoring</p>
+              <h3 data-i18n="p2Title" class="font-serif-editorial text-lg tracking-[0.05em] text-[#382629] font-medium">接機航班動態主動追蹤承諾</h3>
+            </div>
+          </div>
+          <ul class="mt-5 space-y-3 text-sm text-[#614C4F] leading-[1.8]">
+            <li class="flex items-start gap-2.5">
+              <span class="text-[#8A6E3B] mt-1 text-xs">◆</span>
+              <span data-i18n-html="p2Li1"><strong class="text-[#382629]">主動即時監看航班：</strong>預約桃園機場接機只需留下班機編號，管家與駕駛將於落地前主動追蹤實際抵達動態，提前或延誤皆自動彈性銜接。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-[#8A6E3B] mt-1 text-xs">◆</span>
+              <span data-i18n-html="p2Li2"><strong class="text-[#382629]">從容通關與加值禮遇：</strong>落地起享 90 分鐘充裕通關領行李緩衝，亦可加選「舉牌接機服務（+NT$200）」與兒童安全座椅／增高墊（+NT$100/張）。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INTERACTIVE BOOKING CARD & REAL-TIME PRICING GENERATOR -->
+  <section id="booking" class="surface-ivory-soft py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Header -->
+      <div class="max-w-2xl mx-auto text-center space-y-3 mb-12 lg:mb-14">
+        <p class="font-en-luxury text-xs sm:text-sm tracking-[0.28em] uppercase text-[#8A6E3B]">Instant Quote &amp; Reservation</p>
+        <h2 data-i18n="bookingHeading" class="font-serif-editorial text-2xl sm:text-4xl text-[#382629] tracking-[0.08em] font-medium">即時價格試算與互動式預約單</h2>
+        <div class="divider-ornament max-w-[180px] mx-auto pt-1">
+          <span class="text-[#C8A96E] text-[10px]">◆</span>
+        </div>
+        <p data-i18n="bookingIntro" class="text-sm sm:text-base text-[#6D585C] leading-relaxed pt-2">
+          勾選服務項目、路線區域與附加需求，右側立即顯示明確報價與專屬預約單。完成後一鍵複製貼至官方 LINE，即可快速確認派車檔期。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- LEFT: Interactive Form Controls (7 cols) -->
+        <form id="booking-form" onsubmit="return false;" class="lg:col-span-7 bg-[#FDFCF9] border border-[#8D5E64]/20 rounded-sm p-6 sm:p-8 space-y-7 shadow-sm">
+
+          <!-- Step 1: Service Type -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label data-i18n="step1Label" class="text-xs font-semibold tracking-[0.12em] uppercase text-[#382629]">01 · 選擇服務項目與計價方案</label>
+              <span data-i18n="requiredTag" class="text-xs text-[#8A6E3B]">即時計算價格</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Service Type">
+              <button type="button" data-service="airport" onclick="setService('airport')"
+                      class="service-btn option-chip is-active p-3.5 rounded-sm text-left">
+                <div class="flex items-center gap-2 text-sm font-medium">
+                  <span aria-hidden="true">✈️</span><span data-i18n="srvAirport">桃園機場專車</span>
+                </div>
+                <div data-i18n="srvAirportSub" class="chip-sub text-xs mt-1 text-[#6D585C]">NT$900 起・雙向折百</div>
+              </button>
+              <button type="button" data-service="concert" onclick="setService('concert')"
+                      class="service-btn option-chip p-3.5 rounded-sm text-left">
+                <div class="flex items-center gap-2 text-sm font-medium">
+                  <span aria-hidden="true">🎤</span><span data-i18n="srvConcert">演唱會應援專車</span>
+                </div>
+                <div data-i18n="srvConcertSub" class="chip-sub text-xs mt-1 text-[#6D585C]">點對點／包車／拼車</div>
+              </button>
+              <button type="button" data-service="metime" onclick="setService('metime')"
+                      class="service-btn option-chip p-3.5 rounded-sm text-left">
+                <div class="flex items-center gap-2 text-sm font-medium">
+                  <span aria-hidden="true">🌿</span><span data-i18n="srvMetime">Me-Time／商務</span>
+                </div>
+                <div data-i18n="srvMetimeSub" class="chip-sub text-xs mt-1 text-[#6D585C]">純附駕時租 4H 起</div>
+              </button>
+            </div>
+
+            <!-- SUB-PANEL: AIRPORT -->
+            <div id="sub-airport" class="mt-4 p-4 sm:p-5 rounded-sm bg-[#F6EFEF] border border-[#8D5E64]/22 space-y-4">
+              <div>
+                <div data-i18n="airportModeTitle" class="text-xs font-medium text-[#382629] tracking-[0.05em] mb-2">接送方向</div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-airport-mode="dropoff" onclick="setAirportMode('dropoff')" data-i18n="airDropoff" class="airport-mode-btn option-pill px-3.5 py-2 rounded-sm text-xs">送機（前往桃機）</button>
+                  <button type="button" data-airport-mode="pickup" onclick="setAirportMode('pickup')" data-i18n="airPickup" class="airport-mode-btn option-pill px-3.5 py-2 rounded-sm text-xs">接機（航班主動追蹤）</button>
+                  <button type="button" data-airport-mode="roundtrip" onclick="setAirportMode('roundtrip')" data-i18n="airRoundtrip" class="airport-mode-btn option-pill is-active px-3.5 py-2 rounded-sm text-xs">✨ 送機＋接機雙向（現折 NT$100）</button>
+                </div>
+              </div>
+
+              <!-- Airport Region Select -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                <div class="sm:col-span-8">
+                  <label for="airport-region" data-i18n="airportRegionLbl" class="block text-xs text-[#6D585C] mb-1">接送縣市區域（自動帶入 5/9 人座定價）</label>
+                  <select id="airport-region" onchange="onAirportRegionChange()" class="input-boutique w-full px-3 py-2.5 rounded-sm text-sm"></select>
+                </div>
+                <div id="mountain-wrap" class="sm:col-span-4 pb-1">
+                  <label class="inline-flex items-center gap-2 text-xs text-[#382629] cursor-pointer select-none bg-[#FDFCF9] border border-[#C8A96E]/60 px-3 py-2.5 rounded-sm w-full">
+                    <input id="airport-mountain" type="checkbox" onchange="updateVoucher()" class="w-4 h-4 accent-[#8D5E64]" />
+                    <span id="mountain-label">山區加成 (+NT$300)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Airport Add-ons: Placard + Flight No + Return Date -->
+              <div id="flight-number-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div>
+                  <label for="flight-no" data-i18n="flightNoLbl" class="block text-xs text-[#6D585C] mb-1">接機班機編號（選填，供主動追蹤航班）</label>
+                  <input id="flight-no" type="text" data-i18n-placeholder="flightNoPh" placeholder="例如：BR198 / JX800 / CI101" oninput="updateVoucher()"
+                         class="input-boutique w-full px-3.5 py-2 rounded-sm text-sm" />
+                </div>
+                <div id="return-datetime-wrap">
+                  <label for="return-date" class="block text-xs text-[#6D585C] mb-1">
+                    <span data-i18n="returnDateLbl">回程接機日期與時間（雙向預約）</span><span class="text-[#B44C57] ml-0.5">*</span>
+                  </label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input id="return-date" type="date" oninput="clearFieldError(this); updateVoucher()" class="input-boutique w-full px-2.5 py-2 rounded-sm text-xs sm:text-sm" />
+                    <input id="return-time" type="time" value="19:30" oninput="clearFieldError(this); updateVoucher()" class="input-boutique w-full px-2.5 py-2 rounded-sm text-xs sm:text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <div id="placard-wrap" class="pt-1">
+                <label class="inline-flex items-center gap-2 text-xs text-[#382629] cursor-pointer select-none">
+                  <input id="airport-placard" type="checkbox" onchange="updateVoucher()" class="w-4 h-4 accent-[#8D5E64]" />
+                  <span data-i18n="placardLbl">加購「入境大廳舉牌接機服務」（+NT$ 200）</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- SUB-PANEL: CONCERT -->
+            <div id="sub-concert" class="hidden mt-4 p-4 sm:p-5 rounded-sm bg-[#F6EFEF] border border-[#8D5E64]/22 space-y-4">
+              <div>
+                <div data-i18n="concertModeTitle" class="text-xs font-medium text-[#382629] tracking-[0.05em] mb-2">選擇應援方案</div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-concert-mode="p2p" onclick="setConcertMode('p2p')" data-i18n="conP2p" class="concert-mode-btn option-pill is-active px-3.5 py-2 rounded-sm text-xs">A. 點對點接送</button>
+                  <button type="button" data-concert-mode="charter" onclick="setConcertMode('charter')" data-i18n="conCharter" class="concert-mode-btn option-pill px-3.5 py-2 rounded-sm text-xs">B. 應援包車（9人座・第8人免費）</button>
+                  <button type="button" data-concert-mode="shared" onclick="setConcertMode('shared')" data-i18n="conShared" class="concert-mode-btn option-pill px-3.5 py-2 rounded-sm text-xs">C. 定點拼車（9人座・7人出發）</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="concert-route" data-i18n="concertRouteLbl" class="block text-xs text-[#6D585C] mb-1">選擇對應路線（自動帶入專案價）</label>
+                <select id="concert-route" onchange="onConcertRouteChange()" class="input-boutique w-full px-3 py-2.5 rounded-sm text-sm"></select>
+              </div>
+
+              <div id="concert-mode-note" class="text-xs text-[#543E42] bg-[#FDFCF9] border-l-2 border-[#C8A96E] px-3 py-2 rounded-sm leading-relaxed"></div>
+            </div>
+
+            <!-- SUB-PANEL: ME-TIME -->
+            <div id="sub-metime" class="hidden mt-4 p-4 sm:p-5 rounded-sm bg-[#F6EFEF] border border-[#8D5E64]/22 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span data-i18n="metimeTitle" class="text-xs font-medium text-[#382629] tracking-[0.05em]">純附駕時租用車（4 小時起算）</span>
+                <span data-i18n="metimeBadge" class="text-[11px] text-[#8A6E3B] bg-[#FDFCF9] px-2 py-0.5 border border-[#C8A96E]/50 rounded-sm">純交通附駕・非套裝行程</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Hours Stepper -->
+                <div class="p-3.5 rounded-sm bg-[#FDFCF9] border border-[#8D5E64]/22 flex items-center justify-between">
+                  <div>
+                    <div data-i18n="metimeHoursLbl" class="text-xs text-[#6D585C]">用車時數（4H 起）</div>
+                    <div class="text-sm font-semibold text-[#382629] mt-0.5"><span id="val-hours">4</span> <span data-i18n="unitHours">小時</span></div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="stepCount('hours', -1, 4, 16)" aria-label="Decrease hours"
+                            class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#F8F6F0] hover:border-[#8D5E64] text-[#382629] font-medium">−</button>
+                    <button type="button" onclick="stepCount('hours', 1, 4, 16)" aria-label="Increase hours"
+                            class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#F8F6F0] hover:border-[#8D5E64] text-[#382629] font-medium">＋</button>
+                  </div>
+                </div>
+
+                <!-- Cross-County Zone Stepper -->
+                <div class="p-3.5 rounded-sm bg-[#FDFCF9] border border-[#8D5E64]/22 flex items-center justify-between">
+                  <div>
+                    <div data-i18n="metimeCrossLbl" class="text-xs text-[#6D585C]">跨縣市區數（+NT$200/區）</div>
+                    <div class="text-sm font-semibold text-[#382629] mt-0.5"><span id="val-cross">0</span> <span data-i18n="unitZones">區</span></div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="stepCount('cross', -1, 0, 8)" aria-label="Decrease cross zones"
+                            class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#F8F6F0] hover:border-[#8D5E64] text-[#382629] font-medium">−</button>
+                    <button type="button" onclick="stepCount('cross', 1, 0, 8)" aria-label="Increase cross zones"
+                            class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#F8F6F0] hover:border-[#8D5E64] text-[#382629] font-medium">＋</button>
+                  </div>
+                </div>
+              </div>
+              <p data-i18n="metimeRateHint" class="text-xs text-[#6D585C]">
+                費率說明：5 人座小車 NT$600／小時、9 人座大車 NT$700／小時；跨縣市每跨 1 區加收 NT$200 於總價。
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2: Vehicle Choice -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label data-i18n="step2Label" class="text-xs font-semibold tracking-[0.12em] uppercase text-[#382629]">02 · 選擇車款</label>
+              <a href="#fleet-guide" data-i18n="step2Link" class="text-xs text-[#8A6E3B] underline underline-offset-4 hover:text-[#382629]">對照 28 吋行李空間</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="btn-vehicle-sedan" data-vehicle="sedan" onclick="setVehicle('sedan')"
+                      class="vehicle-btn option-chip is-active p-4 rounded-sm text-left">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-i18n="vehSedan" class="text-sm font-medium">5 人座質感轎車（小車）</span>
+                  <span id="sedan-price-tag" class="chip-sub text-xs font-mono"></span>
+                </div>
+                <div id="sedan-sub-note" data-i18n="vehSedanSub" class="chip-sub text-xs mt-1 text-[#6D585C]">建議 1–3 人・最多 2 件 28 吋行李</div>
+              </button>
+              <button type="button" id="btn-vehicle-mpv" data-vehicle="mpv" onclick="setVehicle('mpv')"
+                      class="vehicle-btn option-chip p-4 rounded-sm text-left">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-i18n="vehMpv" class="text-sm font-medium">9 人座寬敞休旅車（大車）</span>
+                  <span id="mpv-price-tag" class="chip-sub text-xs font-mono"></span>
+                </div>
+                <div data-i18n="vehMpvSub" class="chip-sub text-xs mt-1 text-[#6D585C]">建議 4–8 人・最多 6–8 件 28 吋行李</div>
+              </button>
+            </div>
+            <!-- Smart Capacity Advisor Banner -->
+            <div id="capacity-warning" class="hidden mt-3 p-3.5 rounded-sm bg-[#F4EDE2] border border-[#C8A96E] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-[#382629]">
+              <div class="flex items-start gap-2">
+                <span class="text-[#8A6E3B] text-sm leading-none mt-0.5">✦</span>
+                <span id="capacity-warning-text"></span>
+              </div>
+              <button type="button" onclick="setVehicle('mpv')" data-i18n="switchMpvBtn" class="shrink-0 px-3 py-1.5 rounded-sm bg-[#8D5E64] text-[#F8F6F0] hover:bg-[#7A4F55] transition-colors">
+                切換為 9 人座
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Date & Time -->
+          <div>
+            <label data-i18n="step3Label" class="block text-xs font-semibold tracking-[0.12em] uppercase text-[#382629] mb-3">03 · 預約日期與上車時間</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="booking-date" class="block text-xs text-[#6D585C] mb-1">
+                  <span data-i18n="dateLbl">用車日期</span><span class="text-[#B44C57] ml-0.5">*</span>
+                </label>
+                <input id="booking-date" type="date" required oninput="clearFieldError(this); updateVoucher()" class="input-boutique w-full px-3.5 py-2.5 rounded-sm text-sm" />
+              </div>
+              <div>
+                <label for="booking-time" class="block text-xs text-[#6D585C] mb-1">
+                  <span data-i18n="timeLbl">上車時間（24H 皆可預約）</span><span class="text-[#B44C57] ml-0.5">*</span>
+                </label>
+                <input id="booking-time" type="time" value="08:30" required oninput="clearFieldError(this); updateVoucher()" class="input-boutique w-full px-3.5 py-2.5 rounded-sm text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Pickup & Dropoff -->
+          <div>
+            <label data-i18n="step4Label" class="block text-xs font-semibold tracking-[0.12em] uppercase text-[#382629] mb-3">04 · 詳細上下車地點</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="pickup-loc" class="block text-xs text-[#6D585C] mb-1">
+                  <span data-i18n="pickupLbl">上車地址／集合點</span><span class="text-[#B44C57] ml-0.5">*</span>
+                </label>
+                <input id="pickup-loc" type="text" required data-i18n-placeholder="pickupPh" placeholder="例如：台北市信義區松仁路" oninput="clearFieldError(this); updateVoucher()"
+                       class="input-boutique w-full px-3.5 py-2.5 rounded-sm text-sm" />
+              </div>
+              <div>
+                <label for="dropoff-loc" class="block text-xs text-[#6D585C] mb-1">
+                  <span data-i18n="dropoffLbl">下車地址／航廈／場館</span><span class="text-[#B44C57] ml-0.5">*</span>
+                </label>
+                <input id="dropoff-loc" type="text" required data-i18n-placeholder="dropoffPh" placeholder="例如：桃園國際機場 第二航廈" oninput="clearFieldError(this); updateVoucher()"
+                       class="input-boutique w-full px-3.5 py-2.5 rounded-sm text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Passengers, Luggage & Child Seats -->
+          <div>
+            <label data-i18n="step5Label" class="block text-xs font-semibold tracking-[0.12em] uppercase text-[#382629] mb-3">05 · 乘客人數、行李與安全座椅</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Passengers -->
+              <div class="p-3.5 rounded-sm bg-[#F8F6F0] border border-[#8D5E64]/20 flex items-center justify-between">
+                <div>
+                  <div data-i18n="paxLbl" class="text-xs text-[#6D585C]">乘客人數</div>
+                  <div class="text-sm font-semibold text-[#382629] mt-0.5"><span id="val-pax">2</span> <span data-i18n="unitPax">位</span></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="stepCount('pax', -1, 1, 8)" aria-label="Decrease passengers"
+                          class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#FDFCF9] hover:border-[#8D5E64] text-[#382629] font-medium">−</button>
+                  <button type="button" onclick="stepCount('pax', 1, 1, 8)" aria-label="Increase passengers"
+                          class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#FDFCF9] hover:border-[#8D5E64] text-[#382629] font-medium">＋</button>
+                </div>
+              </div>
+
+              <!-- 28-inch Luggage -->
+              <div class="p-3.5 rounded-sm bg-[#F8F6F0] border border-[#8D5E64]/20 flex items-center justify-between">
+                <div>
+                  <div data-i18n="lug28Lbl" class="text-xs text-[#6D585C]">28 吋大行李</div>
+                  <div class="text-sm font-semibold text-[#382629] mt-0.5"><span id="val-lug28">2</span> <span data-i18n="unitPcs">件</span></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="stepCount('lug28', -1, 0, 10)" aria-label="Decrease 28 inch luggage"
+                          class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#FDFCF9] hover:border-[#8D5E64] text-[#382629] font-medium">−</button>
+                  <button type="button" onclick="stepCount('lug28', 1, 0, 10)" aria-label="Increase 28 inch luggage"
+                          class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#FDFCF9] hover:border-[#8D5E64] text-[#382629] font-medium">＋</button>
+                </div>
+              </div>
+
+              <!-- Carry-on -->
+              <div class="p-3.5 rounded-sm bg-[#F8F6F0] border border-[#8D5E64]/20 flex items-center justify-between">
+                <div>
+                  <div data-i18n="carryLbl" class="text-xs text-[#6D585C]">登機箱／手提包</div>
+                  <div class="text-sm font-semibold text-[#382629] mt-0.5"><span id="val-carry">1</span> <span data-i18n="unitPcs">件</span></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="stepCount('carry', -1, 0, 10)" aria-label="Decrease carry-ons"
+                          class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#FDFCF9] hover:border-[#8D5E64] text-[#382629] font-medium">−</button>
+                  <button type="button" onclick="stepCount('carry', 1, 0, 10)" aria-label="Increase carry-ons"
+                          class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#FDFCF9] hover:border-[#8D5E64] text-[#382629] font-medium">＋</button>
+                </div>
+              </div>
+
+              <!-- Child Seat / Booster (+100/seat) -->
+              <div class="p-3.5 rounded-sm bg-[#F8F6F0] border border-[#8D5E64]/20 flex items-center justify-between">
+                <div>
+                  <div data-i18n="seatLbl" class="text-xs text-[#6D585C]">安全座椅／增高墊（+NT$100/張）</div>
+                  <div class="text-sm font-semibold text-[#382629] mt-0.5"><span id="val-seats">0</span> <span data-i18n="unitSeats">張</span></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="stepCount('seats', -1, 0, 3)" aria-label="Decrease child seats"
+                          class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#FDFCF9] hover:border-[#8D5E64] text-[#382629] font-medium">−</button>
+                  <button type="button" onclick="stepCount('seats', 1, 0, 3)" aria-label="Increase child seats"
+                          class="w-8 h-8 rounded-sm border border-[#8D5E64]/30 bg-[#FDFCF9] hover:border-[#8D5E64] text-[#382629] font-medium">＋</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 6: Cabin Atmosphere -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label data-i18n="step6Label" class="text-xs font-semibold tracking-[0.12em] uppercase text-[#382629]">06 · 車室氛圍偏好（可複選）</label>
+              <span data-i18n="step6Sub" class="text-xs text-[#8A6E3B]">量身客製乘車體驗</span>
+            </div>
+            <div id="vibe-buttons-wrap" class="flex flex-wrap gap-2.5"></div>
+          </div>
+
+          <!-- Step 7: Contact Info (Required) & Notes -->
+          <div class="pt-4 border-t border-[#8D5E64]/15 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <label data-i18n="step7Label" class="text-xs font-semibold tracking-[0.12em] uppercase text-[#382629]">07 · 聯絡資訊與備註</label>
+              <span data-i18n="requiredMarkHint" class="text-xs text-[#B44C57] font-medium">* 為必填項目</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="guest-name" class="block text-xs text-[#6D585C] mb-1">
+                  <span data-i18n="guestNameLbl">聯絡稱呼</span><span class="text-[#B44C57] ml-0.5">*</span>
+                </label>
+                <input id="guest-name" type="text" required autocomplete="name" data-i18n-placeholder="guestNamePh" placeholder="例如：陳小姐 / 林先生" oninput="clearFieldError(this); updateVoucher()"
+                       class="input-boutique w-full px-3.5 py-2.5 rounded-sm text-sm" />
+              </div>
+              <div>
+                <label for="guest-phone" class="block text-xs text-[#6D585C] mb-1">
+                  <span data-i18n="guestPhoneLbl">聯絡電話</span><span class="text-[#B44C57] ml-0.5">*</span>
+                </label>
+                <input id="guest-phone" type="tel" required autocomplete="tel" data-i18n-placeholder="guestPhonePh" placeholder="例如：0912-345-678" oninput="clearFieldError(this); updateVoucher()"
+                       class="input-boutique w-full px-3.5 py-2.5 rounded-sm text-sm" />
+              </div>
+            </div>
+            <div>
+              <label for="guest-notes" data-i18n="guestNotesLbl" class="block text-xs text-[#6D585C] mb-1">額外備註（選填）</label>
+              <input id="guest-notes" type="text" data-i18n-placeholder="guestNotesPh" placeholder="例如：舉牌姓名、同行長輩、中途停靠點" oninput="updateVoucher()"
+                     class="input-boutique w-full px-3.5 py-2.5 rounded-sm text-sm" />
+            </div>
+
+            <!-- Inline Validation Error Banner -->
+            <div id="form-error-banner" role="alert" class="hidden p-3.5 rounded-sm bg-[#FFF4F4] border border-[#B44C57]/60 text-xs text-[#8C2F39] flex items-start gap-2">
+              <span class="font-bold leading-none mt-0.5">!</span>
+              <span id="form-error-text"></span>
+            </div>
+          </div>
+        </form>
+
+        <!-- RIGHT: Live Luxury Concierge Voucher Card with Explicit Real-Time Pricing (5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+          <div class="voucher-frame rounded-sm p-1.5 border border-[#C8A96E]/75">
+            <div class="border border-[#8D5E64]/25 rounded-sm bg-[#F8F6F0]/55 p-5 sm:p-7 text-[#382629] space-y-5">
+              <!-- Voucher Top Header -->
+              <div class="flex items-start justify-between gap-3 border-b border-[#8D5E64]/22 pb-4">
+                <div>
+                  <div class="font-en-luxury text-[11px] tracking-[0.24em] uppercase text-[#8A6E3B] font-medium">MeTrip Taiwan · Concierge Slip</div>
+                  <h3 data-i18n="voucherTitle" class="font-serif-editorial text-xl tracking-[0.08em] text-[#382629] mt-1 font-medium">謐旅專屬預約與報價單</h3>
+                </div>
+                <div class="text-right">
+                  <div data-i18n="voucherRefLbl" class="text-[11px] text-[#6D585C] tracking-wider">預約編號</div>
+                  <div id="voucher-ref" class="font-mono text-xs text-[#8D5E64] font-semibold mt-0.5 tracking-wider">MT-2026-01</div>
+                </div>
+              </div>
+
+              <!-- Privilege / Positioning Ribbon -->
+              <div id="voucher-ribbon" class="px-3.5 py-2 rounded-sm bg-[#FDFCF9]/88 border border-[#C8A96E]/65 text-xs text-[#453235] flex items-center gap-2">
+                <span class="text-[#8A6E3B] shrink-0">✦</span>
+                <span id="voucher-ribbon-text"></span>
+              </div>
+
+              <!-- Structured Voucher Details -->
+              <dl class="space-y-3 text-sm">
+                <div class="flex justify-between gap-4 border-b border-[#8D5E64]/16 pb-2">
+                  <dt data-i18n="vLblService" class="text-xs text-[#6D585C] shrink-0 tracking-wider">服務項目</dt>
+                  <dd id="v-service" class="text-right font-medium text-[#382629]"></dd>
+                </div>
+
+                <div class="flex justify-between gap-4 border-b border-[#8D5E64]/16 pb-2">
+                  <dt data-i18n="vLblRoute" class="text-xs text-[#6D585C] shrink-0 tracking-wider">計價路線</dt>
+                  <dd id="v-route" class="text-right text-[#453235] font-medium"></dd>
+                </div>
+
+                <div class="flex justify-between gap-4 border-b border-[#8D5E64]/16 pb-2">
+                  <dt data-i18n="vLblVehicle" class="text-xs text-[#6D585C] shrink-0 tracking-wider">預約車款</dt>
+                  <dd id="v-vehicle" class="text-right text-[#453235] font-medium"></dd>
+                </div>
+
+                <div class="flex justify-between gap-4 border-b border-[#8D5E64]/16 pb-2">
+                  <dt data-i18n="vLblDatetime" class="text-xs text-[#6D585C] shrink-0 tracking-wider">日期時間</dt>
+                  <dd id="v-datetime" class="text-right font-mono text-xs sm:text-sm text-[#382629]"></dd>
+                </div>
+
+                <div id="v-return-row" class="flex justify-between gap-4 border-b border-[#8D5E64]/16 pb-2">
+                  <dt data-i18n="vLblReturn" class="text-xs text-[#6D585C] shrink-0 tracking-wider">回程接機</dt>
+                  <dd id="v-return" class="text-right font-mono text-xs sm:text-sm text-[#8A6E3B] font-medium"></dd>
+                </div>
+
+                <div id="v-flight-row" class="hidden flex justify-between gap-4 border-b border-[#8D5E64]/16 pb-2">
+                  <dt data-i18n="vLblFlight" class="text-xs text-[#6D585C] shrink-0 tracking-wider">班機編號</dt>
+                  <dd id="v-flight" class="text-right font-mono text-xs sm:text-sm text-[#8D5E64] font-semibold"></dd>
+                </div>
+
+                <div class="border-b border-[#8D5E64]/16 pb-2.5 space-y-1.5">
+                  <div class="flex items-start justify-between gap-4">
+                    <dt data-i18n="vLblPickup" class="text-xs text-[#6D585C] shrink-0 tracking-wider">上車地點</dt>
+                    <dd id="v-pickup" class="text-right text-[#382629] break-words"></dd>
+                  </div>
+                  <div class="flex items-start justify-between gap-4">
+                    <dt data-i18n="vLblDropoff" class="text-xs text-[#6D585C] shrink-0 tracking-wider">下車地點</dt>
+                    <dd id="v-dropoff" class="text-right text-[#382629] break-words"></dd>
+                  </div>
+                </div>
+
+                <div class="flex justify-between gap-4 border-b border-[#8D5E64]/16 pb-2">
+                  <dt data-i18n="vLblCapacity" class="text-xs text-[#6D585C] shrink-0 tracking-wider">人數行李</dt>
+                  <dd id="v-capacity" class="text-right text-[#453235]"></dd>
+                </div>
+
+                <div class="border-b border-[#8D5E64]/16 pb-2.5">
+                  <dt data-i18n="vLblVibes" class="text-xs text-[#6D585C] tracking-wider mb-1.5">車室氛圍偏好</dt>
+                  <dd id="v-vibes" class="flex flex-wrap gap-1.5"></dd>
+                </div>
+
+                <div id="v-extra-row" class="space-y-1.5 text-xs text-[#614C4F] border-b border-[#8D5E64]/16 pb-2.5">
+                  <div class="flex justify-between gap-4">
+                    <span data-i18n="vLblGuest" class="text-[#6D585C] shrink-0">聯絡稱呼</span>
+                    <span id="v-guest" class="text-[#B44C57]/80 italic">待填寫（必填）</span>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <span data-i18n="vLblPhone" class="text-[#6D585C] shrink-0">聯絡電話</span>
+                    <span id="v-phone" class="text-[#B44C57]/80 italic">待填寫（必填）</span>
+                  </div>
+                  <div id="v-notes-wrap" class="hidden flex justify-between gap-4">
+                    <span data-i18n="vLblNotes" class="text-[#6D585C] shrink-0">行程備註</span>
+                    <span id="v-notes" class="text-right text-[#382629]"></span>
+                  </div>
+                </div>
+              </dl>
+
+              <!-- LIVE EXPLICIT PRICING BREAKDOWN BOX -->
+              <div class="rounded-sm bg-[#FDFCF9] border border-[#C8A96E]/70 p-4 space-y-2.5">
+                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#8A6E3B] font-medium">
+                  <span data-i18n="priceBreakdownTitle">透明計價明細</span>
+                  <span>TWD (NT$)</span>
+                </div>
+                <div id="price-lines" class="space-y-1.5 text-xs text-[#4C383B]"></div>
+                <div class="pt-2.5 border-t border-[#8D5E64]/20 flex items-baseline justify-between gap-3">
+                  <span data-i18n="priceTotalLbl" class="text-xs sm:text-sm font-semibold text-[#382629] tracking-[0.06em]">即時明確報價</span>
+                  <span id="price-total" class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#7A4F55] tabular-nums tracking-tight">NT$ 2,300</span>
+                </div>
+                <p id="price-policy-note" class="text-[11px] text-[#6D585C] leading-relaxed pt-0.5"></p>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="pt-1 space-y-3">
+                <button type="button" id="copy-btn" onclick="copyBookingText()"
+                        class="btn-rose w-full py-3.5 px-5 rounded-sm text-sm font-medium tracking-[0.1em] inline-flex items-center justify-center gap-2">
+                  <svg id="copy-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  <span id="copy-btn-label" data-i18n="copyBtn">一鍵複製預約與報價單</span>
+                </button>
+
+                <a href="https://lin.ee/r6ybQfS" target="_blank" rel="noopener noreferrer"
+                   class="btn-outline-boutique w-full py-3.5 px-5 rounded-sm text-sm font-medium tracking-[0.08em] inline-flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4 text-[#8D5E64]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+                  </svg>
+                  <span data-i18n="lineSendBtn">前往官方 LINE 傳送預約單</span>
+                </a>
+              </div>
+
+              <!-- Optional Plaintext Preview Toggle -->
+              <div class="pt-1 text-center">
+                <button type="button" onclick="togglePlaintext()" data-i18n="togglePlainBtn" class="text-xs text-[#6D585C] hover:text-[#382629] underline underline-offset-4">
+                  檢視／手動選取 LINE 純文字格式
+                </button>
+              </div>
+              <div id="plaintext-box" class="hidden pt-1">
+                <textarea id="plaintext-output" readonly rows="12"
+                          class="w-full p-3 rounded-sm bg-[#FDFCF9]/92 border border-[#8D5E64]/30 text-xs font-mono text-[#382629] leading-relaxed focus:outline-none"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <p data-i18n="voucherFooterHint" class="text-xs text-[#6D585C] text-center leading-relaxed px-2">
+            點擊「一鍵複製預約與報價單」後，開啟官方 LINE 貼上傳送，管家將立即為您核對檔期並安排合法職業駕駛。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: FOOTER -->
+  <footer class="bg-[#DDC9CA] text-[#453235] border-t border-[#C8A96E]/55">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#8D5E64]/22">
+        <!-- Brand Identity -->
+        <div class="md:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-sm border border-[#C8A96E]/80 flex items-center justify-center bg-[#FDFCF9] text-[#8D5E64]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17V7L12 13L20 7V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 17H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="12" cy="5" r="1.2" fill="#C8A96E"/>
+              </svg>
+            </span>
+            <div>
+              <div data-i18n="footerBrand" class="font-serif-editorial text-[#382629] text-lg tracking-[0.08em] font-medium">MeTrip Taiwan 謐旅行程服務</div>
+              <div data-i18n="footerRole" class="text-xs text-[#7D6333] tracking-[0.12em] font-medium">嚴選合法職業駕駛預約管家</div>
+            </div>
+          </div>
+          <p data-i18n="footerLegal" class="text-xs sm:text-sm text-[#5C474A] leading-[1.9] max-w-md">
+            MeTrip Taiwan 謐旅行程服務（metriptw.com）為嚴選交通預約管家與專業交通服務媒合團隊。全站服務皆媒合合法職業駕照駕駛；Me-Time 獨旅散心與商務禮賓項目嚴守「純附駕時租用車」定位，不提供旅行社套裝行程或導覽業務。
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <div class="font-en-luxury text-xs tracking-[0.22em] uppercase text-[#7D6333] font-medium">Navigation</div>
+          <ul class="space-y-2 text-sm text-[#4C383B]">
+            <li><a href="#services" data-i18n="navServicesFull" class="hover:text-[#7D6333] transition-colors">核心服務項目</a></li>
+            <li><a href="#fleet-guide" data-i18n="navFleetFull" class="hover:text-[#7D6333] transition-colors">5/9 人座與行李空間</a></li>
+            <li><a href="#guarantees" data-i18n="navGuaranteesFull" class="hover:text-[#7D6333] transition-colors">四大安心保證與規則</a></li>
+            <li><a href="#booking" data-i18n="navBookingFull" class="hover:text-[#7D6333] transition-colors">互動式預約與價格試算</a></li>
+          </ul>
+        </div>
+
+        <!-- Concierge Contact -->
+        <div class="md:col-span-3 space-y-3">
+          <div class="font-en-luxury text-xs tracking-[0.22em] uppercase text-[#7D6333] font-medium">Concierge Desk</div>
+          <div class="space-y-2.5 text-sm">
+            <div>
+              <div data-i18n="footerWebLbl" class="text-xs text-[#6D585C]">官方網站</div>
+              <div class="text-[#382629] font-mono text-xs sm:text-sm mt-0.5">metriptw.com</div>
+            </div>
+            <div>
+              <div data-i18n="footerEmailLbl" class="text-xs text-[#6D585C]">聯絡信箱</div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <a href="mailto:concierge@metriptw.com" class="text-[#382629] hover:text-[#7D6333] font-mono text-xs sm:text-sm transition-colors">concierge@metriptw.com</a>
+                <button type="button" onclick="copyEmail()" data-i18n="copySmall" class="text-[11px] px-2 py-0.5 rounded-sm border border-[#8D5E64]/45 bg-[#FDFCF9]/70 text-[#382629] hover:bg-[#FDFCF9]">複製</button>
+              </div>
+            </div>
+            <div class="pt-1">
+              <a href="https://lin.ee/r6ybQfS" target="_blank" rel="noopener noreferrer"
+                 class="btn-outline-boutique px-4 py-2 rounded-sm text-xs font-medium tracking-[0.08em] inline-flex items-center gap-2">
+                <span data-i18n="footerLineBtn">官方 LINE 即時諮詢</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#644F52]">
+        <div data-i18n="footerLockup">MeTrip Taiwan 謐旅行程服務｜嚴選合法職業駕駛預約管家</div>
+        <div>© <span id="copyright-year">2026</span> MeTrip Taiwan · metriptw.com · All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-5 py-3 rounded-sm bg-[#543E42] text-[#F8F6F0] border border-[#C8A96E] shadow-xl text-xs sm:text-sm tracking-[0.05em] flex items-center gap-2.5 whitespace-nowrap">
+      <span class="text-[#E5D3B3]">✓</span>
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Complete Bilingual Dictionary (ZH-Hant & EN)
+    // =========================================================================
+    const i18n = {
+      zh: {
+        pageTitle: 'MeTrip Taiwan 謐旅行程服務｜每一趟移動，都值得被安穩對待',
+        brandCn: '謐旅行程服務',
+        navTagline: 'metriptw.com · 嚴選交通預約管家',
+        navServices: '核心服務',
+        navFleet: '車款與空間',
+        navGuarantees: '安心保證',
+        navBooking: '價格試算與預約',
+        navLine: '官方 LINE',
+        navBookBtn: '立即試算預約',
+        navServicesFull: '核心服務項目',
+        navFleetFull: '5/9 人座與行李空間',
+        navGuaranteesFull: '四大安心保證與規則',
+        navBookingFull: '互動式預約與價格試算',
+        heroTitle: '每一趟移動，<br class="hidden sm:inline" />都值得被安穩對待',
+        heroSub: 'MeTrip Taiwan 謐旅行程服務是您的嚴選交通預約管家與專業交通服務媒合團隊。無論是 <span class="text-[#382629] font-medium">24H 桃園機場專車接送</span>、<span class="text-[#382629] font-medium">演唱會應援專車媒合</span>，或保有絕對隱私的 <span class="text-[#382629] font-medium">Me-Time 靜謐附駕用車</span>，我們以百貨專櫃般的細膩標準，提供即時透明計價與無異味質感座車。',
+        heroBtnBook: '立即互動預約與試算',
+        heroBtnLine: '加入官方 LINE 諮詢',
+        heroBtnLineShort: '加入官方 LINE',
+        stat1: '全時段預約制',
+        stat2: '合法職業駕駛',
+        stat3: '機場雙向現折',
+        menuTitle: '選擇您的專屬移動場景',
+        menuS1Title: '桃園機場專車接送',
+        menuS1Desc: '桃園 NT$900 起・雙北 NT$1,200 起・雙向現折 NT$100',
+        menuS2Title: '演唱會／大型活動應援專車',
+        menuS2Desc: '拼車 NT$300/人起・包車第 8 人免費・散場免費等 60 分',
+        menuS3Title: 'Me-Time 獨旅散心／商務禮賓',
+        menuS3Desc: '純附駕時租 4H 起・NT$600/時起・Silent Ride 零尬聊',
+        menuFootnote: '公開透明計價・即時試算',
+        servicesHeading: '三大嚴選核心服務',
+        servicesIntro: '從清晨四點的航廈送機、萬人散場後的從容離場，到留給自己的一段靜謐時光，MeTrip Taiwan 謐旅行程服務為您細心把關每一公里。',
+        s1Badge: '雙向現折 NT$ 100',
+        s1Title: '桃園機場專車接送',
+        s1Sub: '24H 預約制 · 全台分區透明定價',
+        s1Desc: '桃園 NT$900 起、雙北市區 NT$1,200 起，涵蓋全台各縣市。全時段專人預約媒合，依同行人數與 28 吋大型行李需求安排 5 人座或 9 人座座車。',
+        s1Li1: '<strong>送機＋接機雙向預約</strong>，總價立即現折 <strong>NT$ 100</strong>',
+        s1Li2: '<strong>接機落地免費等 90 分</strong>（超時每 30 分 +NT$300）；<strong>送機免費等 15 分</strong>（超時每 15 分 +NT$100）',
+        s1Li3: '安全座椅／增高墊 <strong>+NT$100/張</strong>、舉牌接機服務 <strong>+NT$200</strong>，全項事前透明',
+        s1Link: '查看行李空間指南',
+        s1Btn: '試算機場專車',
+        s2Badge: '包車第 8 人免費',
+        s2Title: '演唱會／大型活動應援專車',
+        s2Sub: '北中高跨區直達 · 散場免擠候車',
+        s2Desc: '專為北中南各大場館打造的跨縣市應援接駁方案，提供點對點、應援包車與 7 人發車之定點拼車，從容進場、安全返程。',
+        s2Li1: '<strong>A. 點對點接送</strong>：北中 NT$3,600 起、北高 NT$7,200 起、中高 NT$4,800 起',
+        s2Li2: '<strong>B. 應援包車（9人座）</strong>：依場次不分時數、<strong>散場免費等 60 分</strong>、<strong>第 8 人免費</strong>（主揪回饋）',
+        s2Li3: '<strong>C. 定點拼車（9人座・7人出發）</strong>：新竹／台中／台北／高雄車站直達，<strong>NT$300–1,000／人</strong>',
+        s2Note: '涵蓋北高各大場館',
+        s2Btn: '試算應援專車',
+        s3Badge: 'Silent Ride 可選',
+        s3Title: 'Me-Time 獨旅散心／商務禮賓',
+        s3Sub: '純附駕時租用車 · 4 小時起算',
+        s3Desc: '嚴守<strong>「純附駕時租用車」</strong>定位，單純提供高品質座車與合法職業駕駛依約定時段接送與待命，不包裝為旅行社套裝行程或導覽產品。',
+        s3Li1: '<strong>透明時計費率</strong>：4 小時起算，5 人座 <strong>NT$600／時</strong>、9 人座 <strong>NT$700／時</strong>',
+        s3Li2: '<strong>跨縣市彈性移動</strong>：跨區費以縣市為基準，每跨一區加收 <strong>NT$200</strong> 於總價',
+        s3Li3: '支援<strong>「全車零尬聊 Silent Ride」</strong>，適合獨自放空或商務多點拜訪',
+        s3Note: '純附駕時租・非旅遊套裝',
+        s3Btn: '試算時租用車',
+        fleetHeading: '5 人座轎車 ／ 9 人座寬敞休旅車・28 吋行李箱空間說明',
+        fleetTabSedan: '5 人座質感轎車',
+        fleetTabMpv: '9 人座寬敞休旅車',
+        fleetLblPax: '建議乘客人數',
+        fleetLblLug28: '28 吋大行李箱',
+        fleetLblCarry: '隨身／登機包',
+        fleetTipPrefix: '管家空間建議：',
+        fleetBookBtn: '以此車款試算與預約',
+        guaranteesHeading: '四大安心保證與透明預約規則',
+        guaranteesIntro: '每一次派車媒合，都代表您對 MeTrip Taiwan 謐旅行程服務的信任。我們將安全、潔淨與透明計價寫入每一份預約標準。',
+        g1Title: '合法職業駕照駕駛',
+        g1Desc: '全數媒合持有合法職業駕照之嚴選駕駛，審核良民證與優良駕駛紀錄，重視準時、禮貌與平穩行車節奏。',
+        g2Title: '完整乘客責任險',
+        g2Desc: '每趟媒合車輛皆核對具備法定與完整乘客責任險保障，不論長途跨縣市或深夜機場接送，安全絕不妥協。',
+        g3Title: '嚴格禁菸無異味',
+        g3Desc: '車室嚴格落實全面禁菸，杜絕菸味與刺鼻香精，出車前確實整理內裝與通風清潔，維持清新舒適氛圍。',
+        g4Title: '事前透明報價',
+        g4Desc: '公開分區與時計費率，山區加成、跨縣市費、安全座椅與超時等待規則全數事前列明，絕無隱藏費用。',
+        p1Title: '24H 彈性退改與等待費說明',
+        p1Li1: '<strong class="text-[#382629]">用車 24 小時前通知：</strong>於官方 LINE 提出時間／地點變更或取消，享免費調整或全額退費；24 小時內異動依派車調度進度透明說明。',
+        p1Li2: '<strong class="text-[#382629]">超時等待規則：</strong>接機自飛機實際落地免費等 <strong>90 分鐘</strong>（超時每 30 分 +NT$300）；送機免費等 <strong>15 分鐘</strong>（超時每 15 分 +NT$100）；演唱會應援包車散場免費等 <strong>60 分鐘</strong>。',
+        p2Title: '接機航班動態主動追蹤承諾',
+        p2Li1: '<strong class="text-[#382629]">主動即時監看航班：</strong>預約桃園機場接機只需留下班機編號，管家與駕駛將於落地前主動追蹤實際抵達動態，提前或延誤皆自動彈性銜接。',
+        p2Li2: '<strong class="text-[#382629]">從容通關與加值禮遇：</strong>落地起享 90 分鐘充裕通關領行李緩衝，亦可加選「舉牌接機服務（+NT$200）」與兒童安全座椅／增高墊（+NT$100/張）。',
+        bookingHeading: '即時價格試算與互動式預約單',
+        bookingIntro: '勾選服務項目、路線區域與附加需求，右側立即顯示明確報價與專屬預約單。完成後一鍵複製貼至官方 LINE，即可快速確認派車檔期。',
+        step1Label: '01 · 選擇服務項目與計價方案',
+        requiredTag: '即時計算價格',
+        srvAirport: '桃園機場專車',
+        srvAirportSub: 'NT$900 起・雙向折百',
+        srvConcert: '演唱會應援專車',
+        srvConcertSub: '點對點／包車／拼車',
+        srvMetime: 'Me-Time／商務',
+        srvMetimeSub: '純附駕時租 4H 起',
+        airportModeTitle: '接送方向',
+        airDropoff: '送機（前往桃機）',
+        airPickup: '接機（航班主動追蹤）',
+        airRoundtrip: '✨ 送機＋接機雙向（現折 NT$100）',
+        airportRegionLbl: '接送縣市區域（自動帶入 5/9 人座定價）',
+        flightNoLbl: '接機班機編號（選填，供主動追蹤航班）',
+        flightNoPh: '例如：BR198 / JX800 / CI101',
+        returnDateLbl: '回程接機日期與時間（雙向預約）',
+        placardLbl: '加購「入境大廳舉牌接機服務」（+NT$ 200）',
+        concertModeTitle: '選擇應援方案',
+        conP2p: 'A. 點對點接送',
+        conCharter: 'B. 應援包車（9人座・第8人免費）',
+        conShared: 'C. 定點拼車（9人座・7人出發）',
+        concertRouteLbl: '選擇對應路線（自動帶入專案價）',
+        metimeTitle: '純附駕時租用車（4 小時起算）',
+        metimeBadge: '純交通附駕・非套裝行程',
+        metimeHoursLbl: '用車時數（4H 起）',
+        unitHours: '小時',
+        metimeCrossLbl: '跨縣市區數（+NT$200/區）',
+        unitZones: '區',
+        metimeRateHint: '費率說明：5 人座小車 NT$600／小時、9 人座大車 NT$700／小時；跨縣市每跨 1 區加收 NT$200 於總價。',
+        step2Label: '02 · 選擇車款',
+        step2Link: '對照 28 吋行李空間',
+        vehSedan: '5 人座質感轎車（小車）',
+        vehSedanSub: '建議 1–3 人・最多 2 件 28 吋行李',
+        vehSedanLocked: '本方案限定 9 人座大車',
+        vehMpv: '9 人座寬敞休旅車（大車）',
+        vehMpvSub: '建議 4–8 人・最多 6–8 件 28 吋行李',
+        switchMpvBtn: '切換為 9 人座',
+        step3Label: '03 · 預約日期與上車時間',
+        dateLbl: '用車日期',
+        timeLbl: '上車時間（24H 皆可預約）',
+        step4Label: '04 · 詳細上下車地點',
+        pickupLbl: '上車地址／集合點',
+        pickupPh: '例如：台北市信義區松仁路',
+        dropoffLbl: '下車地址／航廈／場館',
+        dropoffPh: '例如：桃園國際機場 第二航廈',
+        step5Label: '05 · 乘客人數、行李與安全座椅',
+        paxLbl: '乘客人數',
+        unitPax: '位',
+        lug28Lbl: '28 吋大行李',
+        unitPcs: '件',
+        carryLbl: '登機箱／手提包',
+        seatLbl: '安全座椅／增高墊（+NT$100/張）',
+        unitSeats: '張',
+        step6Label: '06 · 車室氛圍偏好（可複選）',
+        step6Sub: '量身客製乘車體驗',
+        step7Label: '07 · 聯絡資訊與備註',
+        requiredMarkHint: '* 為必填項目',
+        guestNameLbl: '聯絡稱呼',
+        guestNamePh: '例如：陳小姐 / 林先生',
+        guestPhoneLbl: '聯絡電話',
+        guestPhonePh: '例如：0912-345-678',
+        guestNotesLbl: '額外備註（選填）',
+        guestNotesPh: '例如：舉牌姓名、同行長輩、中途停靠點',
+        voucherTitle: '謐旅專屬預約與報價單',
+        voucherRefLbl: '預約編號',
+        vLblService: '服務項目',
+        vLblRoute: '計價方案',
+        vLblVehicle: '預約車款',
+        vLblDatetime: '日期時間',
+        vLblReturn: '回程接機',
+        vLblFlight: '班機編號',
+        vLblPickup: '上車地點',
+        vLblDropoff: '下車地點',
+        vLblCapacity: '人數行李',
+        vLblVibes: '車室氛圍偏好',
+        vLblGuest: '聯絡稱呼',
+        vLblPhone: '聯絡電話',
+        vLblNotes: '行程備註',
+        pendingRequired: '待填寫（必填）',
+        errInvalidPhone: '請輸入正確的聯絡電話（至少 8 碼數字）',
+        priceBreakdownTitle: '透明計價明細',
+        priceTotalLbl: '即時明確報價',
+        copyBtn: '一鍵複製預約與報價單',
+        copyBtnDone: '已複製！請貼至官方 LINE',
+        lineSendBtn: '前往官方 LINE 傳送預約單',
+        togglePlainBtn: '檢視／手動選取 LINE 純文字格式',
+        voucherFooterHint: '點擊「一鍵複製預約與報價單」後，開啟官方 LINE 貼上傳送，管家將立即為您核對檔期並安排合法職業駕駛。',
+        footerBrand: 'MeTrip Taiwan 謐旅行程服務',
+        footerRole: '嚴選合法職業駕駛預約管家',
+        footerLegal: 'MeTrip Taiwan 謐旅行程服務（metriptw.com）為嚴選交通預約管家與專業交通服務媒合團隊。全站服務皆媒合合法職業駕照駕駛；Me-Time 獨旅散心與商務禮賓項目嚴守「純附駕時租用車」定位，不提供旅行社套裝行程或導覽業務。',
+        footerWebLbl: '官方網站',
+        footerEmailLbl: '聯絡信箱',
+        copySmall: '複製',
+        footerLineBtn: '官方 LINE 即時諮詢',
+        footerLockup: 'MeTrip Taiwan 謐旅行程服務｜嚴選合法職業駕駛預約管家',
+        toastCopiedSlip: '已複製預約與報價單！點擊「前往官方 LINE」即可直接貼上傳送',
+        toastManualCopy: '已展開純文字預約單，請手動複製貼至官方 LINE',
+        toastCopiedEmail: '已複製信箱 concierge@metriptw.com',
+        noVibeNote: '無特別指定（維持無菸清新車室）'
+      },
+      en: {
+        pageTitle: 'MeTrip Taiwan｜Every Journey Deserves Calm, Reliable Care',
+        brandCn: '',
+        navTagline: 'metriptw.com · Private Transfer Concierge',
+        navServices: 'Services',
+        navFleet: 'Fleet & Space',
+        navGuarantees: 'Assurances',
+        navBooking: 'Instant Quote',
+        navLine: 'LINE Concierge',
+        navBookBtn: 'Instant Quote',
+        navServicesFull: 'Core Services',
+        navFleetFull: '5 & 9-Seater Luggage Guide',
+        navGuaranteesFull: 'Assurances & Policies',
+        navBookingFull: 'Instant Quote & Booking Slip',
+        heroTitle: 'Every Journey Deserves<br class="hidden sm:inline" /> Calm, Reliable Care',
+        heroSub: 'MeTrip Taiwan is your curated private transfer concierge and professional ride-matching team. From <span class="text-[#382629] font-medium">24/7 Taoyuan Airport transfers</span> and <span class="text-[#382629] font-medium">concert event shuttles</span> to quiet <span class="text-[#382629] font-medium">Me-Time chauffeur-driven hourly rentals</span>, enjoy transparent upfront pricing and immaculate non-smoking vehicles.',
+        heroBtnBook: 'Instant Quote & Book',
+        heroBtnLine: 'Chat on Official LINE',
+        heroBtnLineShort: 'Official LINE',
+        stat1: '24/7 Pre-Booked',
+        stat2: 'Licensed Drivers',
+        stat3: 'Round-Trip Off',
+        menuTitle: 'Select Your Transfer Experience',
+        menuS1Title: 'Taoyuan Airport Private Transfer',
+        menuS1Desc: 'From NT$900 (Taoyuan) / NT$1,200 (Taipei) · NT$100 off round-trip',
+        menuS2Title: 'Concert & Major Event Shuttle',
+        menuS2Desc: 'Shared from NT$300/pax · Charter 8th seat free · 60-min post-show wait',
+        menuS3Title: 'Me-Time & Executive Hourly Rental',
+        menuS3Desc: 'Chauffeur-driven only · 4h min · From NT$600/hr · Silent Ride',
+        menuFootnote: 'Transparent Upfront Pricing',
+        servicesHeading: 'Three Curated Transfer Services',
+        servicesIntro: 'From 4:00 AM terminal drop-offs and smooth post-concert departures to quiet solo drives, MeTrip Taiwan safeguards every kilometer.',
+        s1Badge: 'NT$100 Off Round-Trip',
+        s1Title: 'Taoyuan Airport Transfer',
+        s1Sub: '24/7 Reservation · Island-Wide Fixed Rates',
+        s1Desc: 'Starting from NT$900 (Taoyuan) and NT$1,200 (Taipei/New Taipei) across all Taiwan regions. Choose a 5-seater sedan or 9-seater MPV based on passengers and 28" suitcases.',
+        s1Li1: '<strong>Round-Trip Discount</strong>: Save <strong>NT$ 100</strong> instantly when booking both drop-off & pick-up',
+        s1Li2: '<strong>Free Waiting</strong>: <strong>90 min</strong> after actual landing (+NT$300/30m); <strong>15 min</strong> for drop-off (+NT$100/15m)',
+        s1Li3: 'Optional child seat/booster <strong>+NT$100/ea</strong> & arrival placard meet-and-greet <strong>+NT$200</strong>',
+        s1Link: 'Luggage Space Guide',
+        s1Btn: 'Quote Airport',
+        s2Badge: '8th Seat Free (Charter)',
+        s2Title: 'Concert & Event Shuttle',
+        s2Sub: 'North–Central–South Venues · Direct Return',
+        s2Desc: 'Intercity concert transfers connecting major venues in Taipei and Kaohsiung with point-to-point cars, full-van charters, or 7-pax shared rides.',
+        s2Li1: '<strong>A. Point-to-Point</strong>: Taipei–Taichung from NT$3,600 · Taipei–Kaohsiung from NT$7,200 · Taichung–Kaohsiung from NT$4,800',
+        s2Li2: '<strong>B. Event Charter (9-Seater)</strong>: Flat per-show rate, <strong>60-min free post-show wait</strong>, <strong>8th passenger free</strong>',
+        s2Li3: '<strong>C. Fixed-Point Shared (9-Seater, min 7 pax)</strong>: Station pick-ups at <strong>NT$300–1,000 / person</strong>',
+        s2Note: 'Major Taiwan Venues',
+        s2Btn: 'Quote Concert',
+        s3Badge: 'Silent Ride Ready',
+        s3Title: 'Me-Time & Executive Chauffeur',
+        s3Sub: 'Pure Chauffeur Hourly Rental · 4h Min',
+        s3Desc: 'Strictly a <strong>pure chauffeur-driven hourly car rental</strong>—dedicated vehicle and licensed driver on standby, never packaged as a travel agency tour or guided itinerary.',
+        s3Li1: '<strong>Clear Hourly Rates</strong>: 4-hour minimum — 5-Seater <strong>NT$600/hr</strong>, 9-Seater <strong>NT$700/hr</strong>',
+        s3Li2: '<strong>Cross-County Flexibility</strong>: Simple flat fee of <strong>+NT$200</strong> per additional county/city crossed',
+        s3Li3: 'Supports <strong>Silent Ride</strong> mode for peaceful solo breaks or focused executive calls',
+        s3Note: 'Chauffeur Rental · Not a Tour',
+        s3Btn: 'Quote Hourly',
+        fleetHeading: '5-Seater Sedan vs. 9-Seater MPV · 28" Suitcase Guide',
+        fleetTabSedan: '5-Seater Sedan',
+        fleetTabMpv: '9-Seater Spacious MPV',
+        fleetLblPax: 'Recommended Pax',
+        fleetLblLug28: '28" Large Suitcases',
+        fleetLblCarry: 'Carry-on / Backpacks',
+        fleetTipPrefix: 'Concierge Space Tip: ',
+        fleetBookBtn: 'Quote With This Vehicle',
+        guaranteesHeading: 'Four Standards & Transparent Policies',
+        guaranteesIntro: 'Every matched ride reflects your trust in MeTrip Taiwan. Safety, spotless cabins, and crystal-clear pricing come standard.',
+        g1Title: 'Licensed Chauffeurs',
+        g1Desc: '100% matched with vetted drivers holding legal Taiwan professional licenses, clean records, and calm driving etiquette.',
+        g2Title: 'Full Passenger Insurance',
+        g2Desc: 'Every matched vehicle carries complete statutory and passenger liability insurance for total peace of mind.',
+        g3Title: '100% Smoke-Free Cabins',
+        g3Desc: 'Strict no-smoking and no-harsh-fragrance policy. Every vehicle is ventilated and sanitized prior to pick-up.',
+        g4Title: 'Upfront Transparent Rates',
+        g4Desc: 'Regional rates, mountain/cross-county fees, child seats, and overtime waiting fees are stated clearly upfront—zero surprises.',
+        p1Title: '24H Changes & Waiting Fee Policy',
+        p1Li1: '<strong class="text-[#382629]">24+ Hours Notice:</strong> Free rescheduling or full refund via LINE when notified over 24 hours ahead; within 24 hours, adjustments follow transparent dispatch costs.',
+        p1Li2: '<strong class="text-[#382629]">Waiting Allowances:</strong> Airport pick-up includes <strong>90 min free</strong> after landing (+NT$300/30m); drop-off includes <strong>15 min free</strong> (+NT$100/15m); concert charters include <strong>60 min free</strong> after show.',
+        p2Title: 'Proactive Flight Tracking Promise',
+        p2Li1: '<strong class="text-[#382629]">Real-Time Flight Monitoring:</strong> Share your flight number and our concierge tracks actual landing times automatically—adjusting seamlessly for early arrivals or delays.',
+        p2Li2: '<strong class="text-[#382629]">Unhurried Arrivals:</strong> Enjoy a generous 90-minute arrival buffer, plus optional arrival placard meet-and-greet (+NT$200) and child seats (+NT$100/ea).',
+        bookingHeading: 'Instant Quote & Interactive Booking Slip',
+        bookingIntro: 'Choose your service, route, and options to view your exact upfront price in real time. Copy your formatted slip in one tap and paste it into our official LINE.',
+        step1Label: '01 · Service & Pricing Plan',
+        requiredTag: 'Live Price',
+        srvAirport: 'Taoyuan Airport',
+        srvAirportSub: 'From NT$900 · -NT$100 RT',
+        srvConcert: 'Concert Shuttle',
+        srvConcertSub: 'P2P / Charter / Shared',
+        srvMetime: 'Me-Time / Exec',
+        srvMetimeSub: 'Hourly Chauffeur 4h+',
+        airportModeTitle: 'Transfer Direction',
+        airDropoff: 'Drop-Off (To TPE)',
+        airPickup: 'Pick-Up (Flight Tracked)',
+        airRoundtrip: '✨ Round-Trip (-NT$100 Off)',
+        airportRegionLbl: 'Service Region (Auto-Applies Fixed Rate)',
+        flightNoLbl: 'Arrival Flight No. (Optional, for Flight Tracking)',
+        flightNoPh: 'e.g. BR198 / JX800 / CI101',
+        returnDateLbl: 'Return Pick-Up Date & Time (Round-Trip)',
+        placardLbl: 'Add Arrival Hall Placard Meet & Greet (+NT$ 200)',
+        concertModeTitle: 'Shuttle Format',
+        conP2p: 'A. Point-to-Point',
+        conCharter: 'B. Event Charter (9-Seater · 8th Free)',
+        conShared: 'C. Fixed-Point Shared (9-Seater · Min 7)',
+        concertRouteLbl: 'Select Route (Auto-Applies Fixed Rate)',
+        metimeTitle: 'Pure Chauffeur Hourly Rental (4-Hour Minimum)',
+        metimeBadge: 'Chauffeur Car Only · Not a Tour',
+        metimeHoursLbl: 'Duration (Min 4 hrs)',
+        unitHours: 'hrs',
+        metimeCrossLbl: 'Cross-County Zones (+NT$200/zone)',
+        unitZones: 'zone(s)',
+        metimeRateHint: 'Rates: 5-Seater NT$600/hr · 9-Seater NT$700/hr. Cross-county fee: +NT$200 per additional city/county crossed.',
+        step2Label: '02 · Select Vehicle',
+        step2Link: 'Check 28" Luggage Fit',
+        vehSedan: '5-Seater Sedan',
+        vehSedanSub: 'Best for 1–3 pax · Up to 2 × 28" bags',
+        vehSedanLocked: '9-Seater MPV only for this plan',
+        vehMpv: '9-Seater Spacious MPV',
+        vehMpvSub: 'Best for 4–8 pax · Up to 6–8 × 28" bags',
+        switchMpvBtn: 'Switch to 9-Seater',
+        step3Label: '03 · Date & Pick-Up Time',
+        dateLbl: 'Transfer Date',
+        timeLbl: 'Pick-Up Time (24/7)',
+        step4Label: '04 · Exact Pick-Up & Drop-Off',
+        pickupLbl: 'Pick-Up Address / Meeting Point',
+        pickupPh: 'e.g. Xinyi District, Taipei / Hotel Name',
+        dropoffLbl: 'Drop-Off Address / Terminal / Venue',
+        dropoffPh: 'e.g. Taoyuan Airport Terminal 2',
+        step5Label: '05 · Passengers, Luggage & Child Seats',
+        paxLbl: 'Passengers',
+        unitPax: 'pax',
+        lug28Lbl: '28" Large Suitcases',
+        unitPcs: 'pcs',
+        carryLbl: 'Carry-on / Small Bags',
+        seatLbl: 'Child Seat / Booster (+NT$100/ea)',
+        unitSeats: 'seat(s)',
+        step6Label: '06 · Cabin Atmosphere (Multi-Select)',
+        step6Sub: 'Tailor Your Ride',
+        step7Label: '07 · Contact Details & Notes',
+        requiredMarkHint: '* Required',
+        guestNameLbl: 'Contact Name',
+        guestNamePh: 'e.g. Ms. Chen / Alex Lin',
+        guestPhoneLbl: 'Contact Phone',
+        guestPhonePh: 'e.g. +886 912-345-678',
+        guestNotesLbl: 'Special Notes (Optional)',
+        guestNotesPh: 'e.g. Placard name, elderly guest, extra stop',
+        voucherTitle: 'MeTrip Concierge Quote Slip',
+        voucherRefLbl: 'Ref No.',
+        vLblService: 'Service',
+        vLblRoute: 'Pricing Plan',
+        vLblVehicle: 'Vehicle',
+        vLblDatetime: 'Date & Time',
+        vLblReturn: 'Return Pick-Up',
+        vLblFlight: 'Flight No.',
+        vLblPickup: 'Pick-Up',
+        vLblDropoff: 'Drop-Off',
+        vLblCapacity: 'Pax & Bags',
+        vLblVibes: 'Cabin Preferences',
+        vLblGuest: 'Contact Name',
+        vLblPhone: 'Phone',
+        vLblNotes: 'Notes',
+        pendingRequired: 'Required',
+        errInvalidPhone: 'Please enter a valid phone number (at least 8 digits)',
+        priceBreakdownTitle: 'Transparent Price Breakdown',
+        priceTotalLbl: 'Instant Quote Total',
+        copyBtn: 'Copy Booking & Quote Slip',
+        copyBtnDone: 'Copied! Paste into Official LINE',
+        lineSendBtn: 'Open Official LINE to Send',
+        togglePlainBtn: 'Preview / Select Plaintext Format',
+        voucherFooterHint: 'Tap "Copy Booking & Quote Slip" and paste it into our official LINE. Our concierge will confirm availability promptly.',
+        footerBrand: 'MeTrip Taiwan',
+        footerRole: 'Curated Licensed Chauffeur Concierge',
+        footerLegal: 'MeTrip Taiwan (metriptw.com) is a curated private transfer concierge and professional ride-matching team. All drivers hold legal professional licenses. Me-Time & Executive services are strictly chauffeur-driven hourly car rentals, not travel agency tour packages.',
+        footerWebLbl: 'Website',
+        footerEmailLbl: 'Email',
+        copySmall: 'Copy',
+        footerLineBtn: 'Chat on Official LINE',
+        footerLockup: 'MeTrip Taiwan｜Curated Licensed Chauffeur Concierge',
+        toastCopiedSlip: 'Quote slip copied! Open Official LINE and paste to confirm.',
+        toastManualCopy: 'Plaintext slip expanded—please copy and paste into Official LINE.',
+        toastCopiedEmail: 'Copied concierge@metriptw.com',
+        noVibeNote: 'No special preference (Smoke-free fresh cabin)'
+      }
+    };
+
+    // =========================================================================
+    // 2. Complete Official Pricing Data Tables
+    // =========================================================================
+    const airportRegions = [
+      { id: 'taipei_city', zh: '台北市區', en: 'Taipei City (Urban)', sedan: 1200, mpv: 1500, mountain: 300, mountainZh: '台北山區加成 (+NT$300)', mountainEn: 'Mountain Area (+NT$300)', sampleZh: '台北市信義區', sampleEn: 'Xinyi District, Taipei' },
+      { id: 'newtaipei_city', zh: '新北市區', en: 'New Taipei City (Urban)', sedan: 1200, mpv: 1500, mountain: 0, sampleZh: '新北市板橋區', sampleEn: 'Banqiao District, New Taipei' },
+      { id: 'newtaipei_suburb', zh: '新北郊區／基隆（烏來、深坑、石碇、平溪、雙溪、貢寮、瑞芳、坪林、萬里、金山、石門、三芝）', en: 'New Taipei Suburbs & Keelung (Wulai, Ruifang, Jinshan, etc.)', sedan: 1500, mpv: 1800, mountain: 0, sampleZh: '基隆市區／新北瑞芳', sampleEn: 'Keelung / Ruifang, New Taipei' },
+      { id: 'taoyuan', zh: '桃園地區', en: 'Taoyuan', sedan: 900, mpv: 1200, mountain: 300, mountainZh: '桃園山區加成 (+NT$300)', mountainEn: 'Mountain Area (+NT$300)', sampleZh: '桃園市桃園區', sampleEn: 'Taoyuan District' },
+      { id: 'yilan', zh: '宜蘭地區', en: 'Yilan', sedan: 1800, mpv: 2300, mountain: 0, sampleZh: '宜蘭縣礁溪鄉／羅東鎮', sampleEn: 'Jiaoxi / Luodong, Yilan' },
+      { id: 'hsinchu', zh: '新竹地區', en: 'Hsinchu', sedan: 1500, mpv: 1800, mountain: 0, sampleZh: '新竹市東區／竹北市', sampleEn: 'Hsinchu City / Zhubei' },
+      { id: 'miaoli', zh: '苗栗地區', en: 'Miaoli', sedan: 2200, mpv: 2500, mountain: 0, sampleZh: '苗栗縣頭份市／苗栗市', sampleEn: 'Miaoli / Toufen' },
+      { id: 'taichung', zh: '台中地區', en: 'Taichung', sedan: 2500, mpv: 2800, mountain: 0, sampleZh: '台中市西屯區', sampleEn: 'Xitun District, Taichung' },
+      { id: 'changhua', zh: '彰化地區（台中 +300）', en: 'Changhua (Taichung +NT$300)', sedan: 2800, mpv: 3100, mountain: 0, sampleZh: '彰化縣彰化市', sampleEn: 'Changhua City' },
+      { id: 'nantou', zh: '南投地區（台中 +300）', en: 'Nantou (Taichung +NT$300)', sedan: 2800, mpv: 3100, mountain: 500, mountainZh: '南投山區加成 (+NT$500)', mountainEn: 'Nantou Mountain (+NT$500)', sampleZh: '南投縣草屯鎮／埔里鎮', sampleEn: 'Nantou / Puli' },
+      { id: 'yunlin', zh: '雲林地區', en: 'Yunlin', sedan: 3200, mpv: 3500, mountain: 0, sampleZh: '雲林縣斗六市', sampleEn: 'Douliu, Yunlin' },
+      { id: 'chiayi', zh: '嘉義地區', en: 'Chiayi', sedan: 3800, mpv: 4200, mountain: 0, sampleZh: '嘉義市區', sampleEn: 'Chiayi City' },
+      { id: 'tainan', zh: '台南地區', en: 'Tainan', sedan: 4500, mpv: 4800, mountain: 0, sampleZh: '台南市中西區', sampleEn: 'West Central Dist., Tainan' },
+      { id: 'kaohsiung', zh: '高雄地區', en: 'Kaohsiung', sedan: 5200, mpv: 5500, mountain: 0, sampleZh: '高雄市左營區', sampleEn: 'Zuoying Dist., Kaohsiung' },
+      { id: 'pingtung', zh: '屏東地區', en: 'Pingtung', sedan: 6500, mpv: 6800, mountain: 0, sampleZh: '屏東縣屏東市', sampleEn: 'Pingtung City' },
+      { id: 'hualien', zh: '花蓮地區', en: 'Hualien', sedan: 5500, mpv: 5800, mountain: 500, mountainZh: '花蓮山區加成 (+NT$500)', mountainEn: 'Hualien Mountain (+NT$500)', sampleZh: '花蓮縣花蓮市', sampleEn: 'Hualien City' },
+      { id: 'taitung', zh: '台東地區', en: 'Taitung', sedan: 6000, mpv: 6500, mountain: 500, mountainZh: '台東山區加成 (+NT$500)', mountainEn: 'Taitung Mountain (+NT$500)', sampleZh: '台東縣台東市', sampleEn: 'Taitung City' }
+    ];
+
+    const concertCatalog = {
+      p2p: [
+        { id: 'tpe_txg', zh: '台北 ↔ 台中（點對點接送）', en: 'Taipei ↔ Taichung (Point-to-Point)', sedan: 3600, mpv: 4000, pickupZh: '台北市區／場館', dropoffZh: '台中市區／高鐵站', pickupEn: 'Taipei City / Venue', dropoffEn: 'Taichung City / HSR' },
+        { id: 'tpe_khh', zh: '台北 ↔ 高雄（點對點接送）', en: 'Taipei ↔ Kaohsiung (Point-to-Point)', sedan: 7200, mpv: 8000, pickupZh: '台北大巨蛋／台北市區', dropoffZh: '高雄世運主場館／高雄市區', pickupEn: 'Taipei Dome / Taipei', dropoffEn: 'Kaohsiung Stadium / Kaohsiung' },
+        { id: 'txg_khh', zh: '台中 ↔ 高雄（點對點接送）', en: 'Taichung ↔ Kaohsiung (Point-to-Point)', sedan: 4800, mpv: 5600, pickupZh: '台中市區／台中高鐵站', dropoffZh: '高雄世運主場館／高雄巨蛋', pickupEn: 'Taichung City / HSR', dropoffEn: 'Kaohsiung Venue' }
+      ],
+      charter: [
+        { id: 'ch_tpe_txg', zh: '台北 ↔ 台中｜應援包車 NT$4,900（700/人，第8人免費）', en: 'Taipei ↔ Taichung Charter NT$4,900 (NT$700/pax, 8th Free)', mpv: 4900, perPax: 700, pickupZh: '台北市區指定點', dropoffZh: '台中活動場館（來回／依場次）', pickupEn: 'Taipei Pick-Up', dropoffEn: 'Taichung Venue (Per-Show)' },
+        { id: 'ch_tpe_khh', zh: '台北 ↔ 高雄｜應援包車 NT$8,400（1,200/人，第8人免費）', en: 'Taipei ↔ Kaohsiung Charter NT$8,400 (NT$1,200/pax, 8th Free)', mpv: 8400, perPax: 1200, pickupZh: '台北市區指定點', dropoffZh: '高雄世運主場館／高雄巨蛋', pickupEn: 'Taipei Pick-Up', dropoffEn: 'Kaohsiung Stadium / Arena' },
+        { id: 'ch_txg_khh', zh: '台中 ↔ 高雄｜應援包車 NT$5,600（800/人，第8人免費）', en: 'Taichung ↔ Kaohsiung Charter NT$5,600 (NT$800/pax, 8th Free)', mpv: 5600, perPax: 800, pickupZh: '台中市區指定點', dropoffZh: '高雄世運主場館／高雄巨蛋', pickupEn: 'Taichung Pick-Up', dropoffEn: 'Kaohsiung Stadium / Arena' }
+      ],
+      shared: [
+        { id: 'sh_txg_tpe', zh: '台中火車站／台中高鐵站／朝馬轉運站 → 台北場館（NT$500/人）', en: 'Taichung Stn / HSR / Chaoma → Taipei Venue (NT$500/pax)', perPax: 500, pickupZh: '台中高鐵站／台中火車站／朝馬轉運站', dropoffZh: '台北大巨蛋／台北小巨蛋', pickupEn: 'Taichung HSR / Stn / Chaoma', dropoffEn: 'Taipei Dome / Taipei Arena' },
+        { id: 'sh_txg_khh', zh: '台中火車站／台中高鐵站／朝馬轉運站 → 高雄場館（NT$700/人）', en: 'Taichung Stn / HSR / Chaoma → Kaohsiung Venue (NT$700/pax)', perPax: 700, pickupZh: '台中高鐵站／台中火車站／朝馬轉運站', dropoffZh: '高雄世運主場館／高雄巨蛋', pickupEn: 'Taichung HSR / Stn / Chaoma', dropoffEn: 'Kaohsiung Stadium / Arena' },
+        { id: 'sh_hsz_tpe', zh: '新竹火車站／新竹高鐵站 → 台北場館（NT$300/人）', en: 'Hsinchu Stn / HSR → Taipei Venue (NT$300/pax)', perPax: 300, pickupZh: '新竹高鐵站／新竹火車站', dropoffZh: '台北大巨蛋／台北小巨蛋', pickupEn: 'Hsinchu HSR / Stn', dropoffEn: 'Taipei Dome / Taipei Arena' },
+        { id: 'sh_hsz_khh', zh: '新竹火車站／新竹高鐵站 → 高雄場館（NT$800/人）', en: 'Hsinchu Stn / HSR → Kaohsiung Venue (NT$800/pax)', perPax: 800, pickupZh: '新竹高鐵站／新竹火車站', dropoffZh: '高雄世運主場館／高雄巨蛋', pickupEn: 'Hsinchu HSR / Stn', dropoffEn: 'Kaohsiung Stadium / Arena' },
+        { id: 'sh_tpe_khh', zh: '台北火車站／板橋火車站 → 高雄場館（NT$1,000/人）', en: 'Taipei Main Stn / Banqiao Stn → Kaohsiung Venue (NT$1,000/pax)', perPax: 1000, pickupZh: '台北火車站／板橋火車站', dropoffZh: '高雄世運主場館／高雄巨蛋', pickupEn: 'Taipei Main / Banqiao Stn', dropoffEn: 'Kaohsiung Stadium / Arena' },
+        { id: 'sh_khh_tpe', zh: '高雄火車站／高鐵左營站 → 台北場館（NT$1,000/人）', en: 'Kaohsiung Stn / Zuoying HSR → Taipei Venue (NT$1,000/pax)', perPax: 1000, pickupZh: '高鐵左營站／高雄火車站', dropoffZh: '台北大巨蛋／台北小巨蛋', pickupEn: 'Zuoying HSR / Kaohsiung Stn', dropoffEn: 'Taipei Dome / Taipei Arena' }
+      ]
+    };
+
+    const vibeOptions = [
+      { id: 'silent', icon: '🌿', zh: '全車零尬聊 Silent Ride', en: 'Silent Ride (No Small Talk)' },
+      { id: 'music', icon: '🎵', zh: '柔聲輕音樂', en: 'Soft Ambient Music' },
+      { id: 'chat', icon: '💬', zh: '自然輕鬆交談', en: 'Friendly Conversation' },
+      { id: 'cool', icon: '❄️', zh: '車室冷氣偏涼', en: 'Cooler A/C Cabin' }
+    ];
+
+    // =========================================================================
+    // 3. Application State
+    // =========================================================================
+    const state = {
+      lang: 'zh',
+      service: 'airport', // 'airport' | 'concert' | 'metime'
+      airportMode: 'roundtrip', // 'dropoff' | 'pickup' | 'roundtrip'
+      airportRegionId: 'taipei_city',
+      concertMode: 'p2p', // 'p2p' | 'charter' | 'shared'
+      concertRouteId: 'tpe_txg',
+      vehicle: 'sedan', // 'sedan' | 'mpv'
+      pax: 2,
+      lug28: 2,
+      carry: 1,
+      seats: 0,
+      hours: 4,
+      cross: 0,
+      vibes: new Set(['silent']),
+      activeFleetTab: 'sedan',
+      refCode: ''
+    };
+
+    const fmtNT = (n) => `NT$ ${Number(n).toLocaleString('en-US')}`;
+
+    // =========================================================================
+    // 4. Fleet Data (Bilingual)
+    // =========================================================================
+    function getFleetContent(type, lang) {
+      const isEn = lang === 'en';
+      if (type === 'sedan') {
+        return {
+          title: isEn ? '5-Seater Comfort Sedan' : '5 人座質感轎車（小車）',
+          badge: isEn ? 'Ideal for 1–3 Pax · Light Travel' : '適合 1–3 人・輕盈舒適首選',
+          desc: isEn
+            ? 'Modern, quiet mid-to-full-size sedans or sleek crossovers—perfect for solo trips, couples heading to Taoyuan Airport, or 2–3 executive passengers.'
+            : '精選車齡新穎、靜肅性佳之質感中大型房車或跨界休旅，適合單人獨旅、情侶出國或 2–3 人商務行程，行車平穩且上下車俐落從容。',
+          pax: isEn ? '1 – 3 pax (max 4)' : '1 – 3 位（最多 4 位）',
+          luggage28: isEn ? 'Up to 2 × 28" bags' : '最多 2 件 28 吋',
+          carryon: isEn ? '2 – 3 small bags' : '2 – 3 件隨身包',
+          tip: isEn
+            ? 'For 4 passengers or 3+ large 28" suitcases (including strollers or golf bags), we recommend upgrading to the 9-Seater Spacious MPV for comfortable legroom.'
+            : '若同行人數達 4 位，或攜帶 3 件以上 28 吋大型行李箱（含推車／球袋），建議直接選擇 9 人座寬敞休旅車，避免行李擠壓乘坐空間。',
+          caption: isEn
+            ? '5-Seater layout: Driver + 1–3 guests recommended, trunk fits 2 × 28" suitcases smoothly'
+            : '5 人座空間示意：駕駛座＋建議 1–3 位乘客，後廂平穩容納 2 件 28 吋箱',
+          svg: `
+            <svg viewBox="0 0 300 150" class="w-full h-auto" aria-label="5-Seater Cabin and Luggage Layout">
+              <rect x="14" y="16" width="272" height="118" rx="34" fill="#FDFCF9" stroke="#8D5E64" stroke-width="1.6"/>
+              <path d="M55 28 H220 C248 28 266 44 266 75 C266 106 248 122 220 122 H55 C36 122 28 106 28 75 C28 44 36 28 55 28 Z" fill="none" stroke="#C8A96E" stroke-width="1.1" stroke-dasharray="3 3"/>
+              <rect x="176" y="34" width="34" height="32" rx="6" fill="#8D5E64"/>
+              <text x="193" y="54" text-anchor="middle" fill="#F8F6F0" font-size="9.5" font-family="sans-serif">${isEn ? 'Driver' : '駕駛'}</text>
+              <rect x="176" y="84" width="34" height="32" rx="6" fill="#EBDCDE" stroke="#8D5E64" stroke-width="1"/>
+              <text x="193" y="104" text-anchor="middle" fill="#382629" font-size="9.5" font-family="sans-serif">${isEn ? '1 Pax' : '乘客'}</text>
+              <rect x="116" y="34" width="38" height="82" rx="8" fill="#EBDCDE" stroke="#8D5E64" stroke-width="1"/>
+              <text x="135" y="72" text-anchor="middle" fill="#382629" font-size="9.5" font-family="sans-serif">${isEn ? 'Rear' : '後座'}</text>
+              <text x="135" y="87" text-anchor="middle" fill="#6D585C" font-size="8.5" font-family="sans-serif">${isEn ? '2–3 Pax' : '2–3位'}</text>
+              <rect x="38" y="36" width="62" height="36" rx="4" fill="#F2EADF" stroke="#A6864C" stroke-width="1.3"/>
+              <text x="69" y="58" text-anchor="middle" fill="#382629" font-size="10" font-weight="600" font-family="sans-serif">28" ${isEn ? 'Bag' : '箱'}</text>
+              <rect x="38" y="78" width="62" height="36" rx="4" fill="#F2EADF" stroke="#A6864C" stroke-width="1.3"/>
+              <text x="69" y="100" text-anchor="middle" fill="#382629" font-size="10" font-weight="600" font-family="sans-serif">28" ${isEn ? 'Bag' : '箱'}</text>
+              <text x="242" y="79" text-anchor="middle" fill="#8A6E3B" font-size="9.5" font-family="sans-serif">${isEn ? 'Front ▶' : '車頭 ▶'}</text>
+            </svg>`
+        };
+      }
+      return {
+        title: isEn ? '9-Seater Spacious MPV' : '9 人座寬敞休旅車（大車）',
+        badge: isEn ? 'Family · Multi-Luggage · Concert Groups' : '家庭出遊・多行李・應援揪團首選',
+        desc: isEn
+          ? 'High-roof executive van offering generous legroom and a dedicated deep cargo bay—ideal for family airport runs, senior travelers, and 7–8 person concert charters.'
+          : '高頂寬敞商旅車室空間，擁有充裕腿部伸展距離與獨立大後廂，無論家族機場接送、長輩孩童同行或 7–8 人演唱會應援揪團皆遊刃有餘。',
+        pax: isEn ? '4 – 7 pax (max 8)' : '4 – 7 位（最多 8 位）',
+        luggage28: isEn ? 'Up to 6 – 8 × 28" bags' : '最多 6 – 8 件 28 吋',
+        carryon: isEn ? '6 – 8 small bags' : '6 – 8 件隨身包',
+        tip: isEn
+          ? 'Up to 7 guests easily fits 6–7 large 28" suitcases. For a full 8-passenger group, keep 28" bags to 5–6 plus carry-ons. Concert Charter & Shared plans use 9-Seater MPVs exclusively.'
+          : '7 位乘客以內可輕鬆容納 6–7 件 28 吋大行李箱；8 位滿座建議 28 吋控制在 5–6 件以內。演唱會「應援包車」與「定點拼車」皆限定安排 9 人座大車。',
+        caption: isEn
+          ? '9-Seater layout: Driver + 8 spacious seats across 3 rows, large rear bay fits 6–8 × 28" bags'
+          : '9 人座空間示意：駕駛座＋寬敞三排 8 席客座，專屬大後廂可容納 6–8 件 28 吋箱',
+        svg: `
+          <svg viewBox="0 0 300 150" class="w-full h-auto" aria-label="9-Seater MPV Cabin and Luggage Layout">
+            <rect x="10" y="14" width="280" height="122" rx="22" fill="#FDFCF9" stroke="#8D5E64" stroke-width="1.6"/>
+            <rect x="20" y="22" width="254" height="106" rx="16" fill="none" stroke="#C8A96E" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <rect x="216" y="30" width="28" height="30" rx="5" fill="#8D5E64"/>
+            <text x="230" y="49" text-anchor="middle" fill="#F8F6F0" font-size="8.5" font-family="sans-serif">${isEn ? 'Drv' : '駕駛'}</text>
+            <rect x="216" y="90" width="28" height="30" rx="5" fill="#EBDCDE" stroke="#8D5E64" stroke-width="1"/>
+            <text x="230" y="109" text-anchor="middle" fill="#382629" font-size="8.5" font-family="sans-serif">${isEn ? '1' : '1席'}</text>
+            <rect x="164" y="30" width="34" height="90" rx="6" fill="#EBDCDE" stroke="#8D5E64" stroke-width="1"/>
+            <text x="181" y="72" text-anchor="middle" fill="#382629" font-size="9.5" font-family="sans-serif">${isEn ? 'Row 2' : '中排'}</text>
+            <text x="181" y="86" text-anchor="middle" fill="#6D585C" font-size="8.5" font-family="sans-serif">${isEn ? '2–3' : '2–3席'}</text>
+            <rect x="116" y="30" width="34" height="90" rx="6" fill="#EBDCDE" stroke="#8D5E64" stroke-width="1"/>
+            <text x="133" y="72" text-anchor="middle" fill="#382629" font-size="9.5" font-family="sans-serif">${isEn ? 'Row 3' : '後排'}</text>
+            <text x="133" y="86" text-anchor="middle" fill="#6D585C" font-size="8.5" font-family="sans-serif">${isEn ? '3' : '3席'}</text>
+            <g fill="#F2EADF" stroke="#A6864C" stroke-width="1.2">
+              <rect x="28" y="30" width="36" height="27" rx="3"/>
+              <rect x="68" y="30" width="36" height="27" rx="3"/>
+              <rect x="28" y="61" width="36" height="27" rx="3"/>
+              <rect x="68" y="61" width="36" height="27" rx="3"/>
+              <rect x="28" y="92" width="36" height="27" rx="3"/>
+              <rect x="68" y="92" width="36" height="27" rx="3"/>
+            </g>
+            <text x="66" y="79" text-anchor="middle" fill="#382629" font-size="9.5" font-weight="700" font-family="sans-serif">6–8 × 28"</text>
+            <text x="262" y="79" text-anchor="middle" fill="#8A6E3B" font-size="8.5" font-family="sans-serif">${isEn ? 'Fwd▶' : '車頭▶'}</text>
+          </svg>`
+      };
+    }
+
+    // =========================================================================
+    // 5. Initialization & Language Switcher
+    // =========================================================================
+    function init() {
+      const now = new Date();
+      document.getElementById('copyright-year').textContent = now.getFullYear();
+
+      const tomorrow = new Date(now);
+      tomorrow.setDate(now.getDate() + 1);
+      const returnDay = new Date(now);
+      returnDay.setDate(now.getDate() + 5);
+
+      const fmtDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      document.getElementById('booking-date').value = fmtDate(tomorrow);
+      document.getElementById('return-date').value = fmtDate(returnDay);
+
+      const rand = String(Math.floor(100 + Math.random() * 900));
+      state.refCode = `MT${String(tomorrow.getMonth() + 1).padStart(2, '0')}${String(tomorrow.getDate()).padStart(2, '0')}${rand}`;
+      document.getElementById('voucher-ref').textContent = state.refCode;
+
+      document.getElementById('pickup-loc').value = '台北市信義區';
+      document.getElementById('dropoff-loc').value = '桃園機場 第二航廈';
+
+      setupMobileNav();
+      applyLanguage('zh', true);
+    }
+
+    function setLanguage(lang) {
+      if (state.lang === lang) return;
+      applyLanguage(lang, false);
+    }
+
+    function applyLanguage(lang, isInitial) {
+      state.lang = lang;
+      const dict = i18n[lang];
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+      document.title = dict.pageTitle;
+
+      // Toggle button visual state
+      const zhBtn = document.getElementById('lang-zh-btn');
+      const enBtn = document.getElementById('lang-en-btn');
+      zhBtn.classList.toggle('is-active', lang === 'zh');
+      enBtn.classList.toggle('is-active', lang === 'en');
+      zhBtn.classList.toggle('text-[#6D585C]', lang !== 'zh');
+      enBtn.classList.toggle('text-[#6D585C]', lang !== 'en');
+
+      // Update static text nodes
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+      });
+
+      // Re-render dynamic dropdowns, chips, fleet guide, and voucher
+      renderAirportRegions();
+      renderConcertRoutes();
+      renderVibeButtons();
+      switchFleetTab(state.activeFleetTab);
+
+      if (!isInitial) {
+        // Gently translate default untouched sample locations
+        syncDefaultSampleLocations();
+      }
+      updateVehicleLocksAndTags();
+      checkCapacityAdvisor();
+      updateVoucher();
+    }
+
+    function syncDefaultSampleLocations() {
+      const pickupEl = document.getElementById('pickup-loc');
+      const dropoffEl = document.getElementById('dropoff-loc');
+      const isEn = state.lang === 'en';
+      if (state.service === 'airport') {
+        const reg = airportRegions.find((r) => r.id === state.airportRegionId) || airportRegions[0];
+        const term = isEn ? 'Taoyuan Airport T2' : '桃園機場 第二航廈';
+        const loc = isEn ? reg.sampleEn : reg.sampleZh;
+        if (state.airportMode === 'pickup') {
+          pickupEl.value = term;
+          dropoffEl.value = loc;
+        } else {
+          pickupEl.value = loc;
+          dropoffEl.value = term;
+        }
+      } else if (state.service === 'concert') {
+        const list = concertCatalog[state.concertMode];
+        const route = list.find((r) => r.id === state.concertRouteId) || list[0];
+        pickupEl.value = isEn ? route.pickupEn : route.pickupZh;
+        dropoffEl.value = isEn ? route.dropoffEn : route.dropoffZh;
+      } else {
+        pickupEl.value = isEn ? 'Taipei City' : '台北市區指定地點';
+        dropoffEl.value = isEn ? 'North Coast (Hourly)' : '北海岸沿線（純附駕時租）';
+      }
+    }
+
+    function setupMobileNav() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+
+      btn.addEventListener('click', () => {
+        const isHidden = menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isHidden));
+        openIcon.classList.toggle('hidden', !isHidden);
+        closeIcon.classList.toggle('hidden', isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          openIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. Dynamic Selectors Rendering
+    // =========================================================================
+    function renderAirportRegions() {
+      const sel = document.getElementById('airport-region');
+      const isEn = state.lang === 'en';
+      sel.innerHTML = airportRegions.map((r) => {
+        const label = isEn ? r.en : r.zh;
+        return `<option value="${r.id}">${label} (${fmtNT(r.sedan)} / ${fmtNT(r.mpv)})</option>`;
+      }).join('');
+      sel.value = state.airportRegionId;
+      updateMountainOptionVisibility();
+    }
+
+    function updateMountainOptionVisibility() {
+      const reg = airportRegions.find((r) => r.id === state.airportRegionId) || airportRegions[0];
+      const wrap = document.getElementById('mountain-wrap');
+      const cb = document.getElementById('airport-mountain');
+      const lbl = document.getElementById('mountain-label');
+      if (reg.mountain > 0) {
+        wrap.classList.remove('hidden');
+        lbl.textContent = state.lang === 'en' ? reg.mountainEn : reg.mountainZh;
+      } else {
+        wrap.classList.add('hidden');
+        cb.checked = false;
+      }
+    }
+
+    function onAirportRegionChange() {
+      state.airportRegionId = document.getElementById('airport-region').value;
+      document.getElementById('airport-mountain').checked = false;
+      updateMountainOptionVisibility();
+      syncDefaultSampleLocations();
+      updateVehicleLocksAndTags();
+      updateVoucher();
+    }
+
+    function renderConcertRoutes() {
+      const sel = document.getElementById('concert-route');
+      const list = concertCatalog[state.concertMode];
+      const isEn = state.lang === 'en';
+      if (!list.some((r) => r.id === state.concertRouteId)) {
+        state.concertRouteId = list[0].id;
+      }
+      sel.innerHTML = list.map((r) => {
+        const label = isEn ? r.en : r.zh;
+        const suffix = state.concertMode === 'p2p' ? ` (${fmtNT(r.sedan)} / ${fmtNT(r.mpv)})` : '';
+        return `<option value="${r.id}">${label}${suffix}</option>`;
+      }).join('');
+      sel.value = state.concertRouteId;
+
+      const noteEl = document.getElementById('concert-mode-note');
+      if (state.concertMode === 'p2p') {
+        noteEl.textContent = isEn
+          ? 'Point-to-Point intercity transfer available in both 5-Seater Sedan and 9-Seater MPV.'
+          : '點對點跨縣市專車接送，提供 5 人座小車與 9 人座大車選擇。';
+      } else if (state.concertMode === 'charter') {
+        noteEl.textContent = isEn
+          ? '9-Seater MPV only. Flat per-show rate with no hourly limit, scheduled pick-up, 60-min free post-show waiting, and 8th passenger rides free!'
+          : '限定 9 人座大車｜依場次計價、不分時數、指定上車時間，散場後免費等待 60 分鐘，滿車第 8 人免費！';
+      } else {
+        noteEl.textContent = isEn
+          ? '9-Seater MPV fixed-point shared ride (minimum 7 passengers to depart). Priced transparently per passenger based on your party size.'
+          : '限定 9 人座大車｜滿 7 人即出發，依下方「乘客人數」乘以單人定點票價即時試算。';
+      }
+    }
+
+    function onConcertRouteChange() {
+      state.concertRouteId = document.getElementById('concert-route').value;
+      syncDefaultSampleLocations();
+      updateVehicleLocksAndTags();
+      updateVoucher();
+    }
+
+    function renderVibeButtons() {
+      const wrap = document.getElementById('vibe-buttons-wrap');
+      const isEn = state.lang === 'en';
+      wrap.innerHTML = vibeOptions.map((v) => {
+        const active = state.vibes.has(v.id) ? 'is-active' : '';
+        return `
+          <button type="button" data-vibe-id="${v.id}" onclick="toggleVibe('${v.id}')"
+                  class="vibe-btn option-pill ${active} px-3.5 py-2 rounded-sm text-xs sm:text-sm inline-flex items-center gap-1.5">
+            <span aria-hidden="true">${v.icon}</span><span>${isEn ? v.en : v.zh}</span>
+          </button>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. Interactive Controls
+    // =========================================================================
+    function switchFleetTab(type) {
+      state.activeFleetTab = type;
+      const d = getFleetContent(type, state.lang);
+      document.getElementById('fleet-svg-container').innerHTML = d.svg;
+      document.getElementById('fleet-svg-caption').textContent = d.caption;
+      document.getElementById('fleet-title').textContent = d.title;
+      document.getElementById('fleet-badge').textContent = d.badge;
+      document.getElementById('fleet-desc').textContent = d.desc;
+      document.getElementById('fleet-pax').textContent = d.pax;
+      document.getElementById('fleet-luggage28').textContent = d.luggage28;
+      document.getElementById('fleet-carryon').textContent = d.carryon;
+      document.getElementById('fleet-tip').textContent = d.tip;
+
+      const tabSedan = document.getElementById('tab-sedan');
+      const tabMpv = document.getElementById('tab-mpv');
+      if (type === 'sedan') {
+        tabSedan.className = 'px-4 py-2 text-xs sm:text-sm rounded-sm tracking-[0.06em] transition-all bg-[#8D5E64] text-[#F8F6F0] font-medium';
+        tabMpv.className = 'px-4 py-2 text-xs sm:text-sm rounded-sm tracking-[0.06em] transition-all text-[#6D585C] hover:text-[#382629]';
+        tabSedan.setAttribute('aria-selected', 'true');
+        tabMpv.setAttribute('aria-selected', 'false');
+      } else {
+        tabMpv.className = 'px-4 py-2 text-xs sm:text-sm rounded-sm tracking-[0.06em] transition-all bg-[#8D5E64] text-[#F8F6F0] font-medium';
+        tabSedan.className = 'px-4 py-2 text-xs sm:text-sm rounded-sm tracking-[0.06em] transition-all text-[#6D585C] hover:text-[#382629]';
+        tabMpv.setAttribute('aria-selected', 'true');
+        tabSedan.setAttribute('aria-selected', 'false');
+      }
+    }
+
+    function selectVehicleAndScroll() {
+      const mpvOnly = state.service === 'concert' && (state.concertMode === 'charter' || state.concertMode === 'shared');
+      if (!mpvOnly || state.activeFleetTab === 'mpv') {
+        setVehicle(state.activeFleetTab);
+      }
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function quickSelectService(serviceKey) {
+      setService(serviceKey);
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setService(serviceKey) {
+      state.service = serviceKey;
+      document.querySelectorAll('.service-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.service === serviceKey);
+      });
+
+      document.getElementById('sub-airport').classList.toggle('hidden', serviceKey !== 'airport');
+      document.getElementById('sub-concert').classList.toggle('hidden', serviceKey !== 'concert');
+      document.getElementById('sub-metime').classList.toggle('hidden', serviceKey !== 'metime');
+
+      if (serviceKey === 'metime' && !state.vibes.has('silent')) {
+        state.vibes.add('silent');
+        state.vibes.delete('chat');
+        renderVibeButtons();
+      }
+
+      if (serviceKey === 'concert') {
+        renderConcertRoutes();
+      }
+
+      syncDefaultSampleLocations();
+      updateVehicleLocksAndTags();
+      checkCapacityAdvisor();
+      updateVoucher();
+    }
+
+    function setAirportMode(mode) {
+      state.airportMode = mode;
+      document.querySelectorAll('.airport-mode-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.airportMode === mode);
+      });
+
+      const isRoundTrip = mode === 'roundtrip';
+      const hasPickup = mode === 'pickup' || mode === 'roundtrip';
+      document.getElementById('return-datetime-wrap').classList.toggle('hidden', !isRoundTrip);
+      document.getElementById('flight-number-wrap').classList.toggle('hidden', !hasPickup);
+      document.getElementById('placard-wrap').classList.toggle('hidden', !hasPickup);
+      if (!hasPickup) {
+        document.getElementById('airport-placard').checked = false;
+      }
+
+      syncDefaultSampleLocations();
+      updateVehicleLocksAndTags();
+      updateVoucher();
+    }
+
+    function setConcertMode(mode) {
+      state.concertMode = mode;
+      document.querySelectorAll('.concert-mode-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.concertMode === mode);
+      });
+      renderConcertRoutes();
+      syncDefaultSampleLocations();
+      updateVehicleLocksAndTags();
+      checkCapacityAdvisor();
+      updateVoucher();
+    }
+
+    function setVehicle(vehicleKey) {
+      const mpvOnly = state.service === 'concert' && (state.concertMode === 'charter' || state.concertMode === 'shared');
+      if (mpvOnly && vehicleKey === 'sedan') return;
+
+      state.vehicle = vehicleKey;
+      document.querySelectorAll('.vehicle-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.vehicle === vehicleKey);
+      });
+      checkCapacityAdvisor();
+      updateVoucher();
+    }
+
+    function updateVehicleLocksAndTags() {
+      const mpvOnly = state.service === 'concert' && (state.concertMode === 'charter' || state.concertMode === 'shared');
+      const sedanBtn = document.getElementById('btn-vehicle-sedan');
+      const sedanSub = document.getElementById('sedan-sub-note');
+      const sedanTag = document.getElementById('sedan-price-tag');
+      const mpvTag = document.getElementById('mpv-price-tag');
+      const dict = i18n[state.lang];
+
+      sedanBtn.disabled = mpvOnly;
+      sedanSub.textContent = mpvOnly ? dict.vehSedanLocked : dict.vehSedanSub;
+
+      if (mpvOnly && state.vehicle !== 'mpv') {
+        state.vehicle = 'mpv';
+      }
+      document.querySelectorAll('.vehicle-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.vehicle === state.vehicle);
+      });
+
+      // Live price tags directly on vehicle buttons
+      if (state.service === 'airport') {
+        const reg = airportRegions.find((r) => r.id === state.airportRegionId) || airportRegions[0];
+        sedanTag.textContent = fmtNT(reg.sedan);
+        mpvTag.textContent = fmtNT(reg.mpv);
+      } else if (state.service === 'concert') {
+        const list = concertCatalog[state.concertMode];
+        const route = list.find((r) => r.id === state.concertRouteId) || list[0];
+        if (state.concertMode === 'p2p') {
+          sedanTag.textContent = fmtNT(route.sedan);
+          mpvTag.textContent = fmtNT(route.mpv);
+        } else if (state.concertMode === 'charter') {
+          sedanTag.textContent = '—';
+          mpvTag.textContent = fmtNT(route.mpv);
+        } else {
+          sedanTag.textContent = '—';
+          mpvTag.textContent = `${fmtNT(route.perPax)}/${state.lang === 'en' ? 'pax' : '人'}`;
+        }
+      } else {
+        sedanTag.textContent = `NT$600/${state.lang === 'en' ? 'hr' : '時'}`;
+        mpvTag.textContent = `NT$700/${state.lang === 'en' ? 'hr' : '時'}`;
+      }
+    }
+
+    function stepCount(field, delta, min, max) {
+      const next = Math.max(min, Math.min(max, state[field] + delta));
+      state[field] = next;
+      document.getElementById(`val-${field}`).textContent = next;
+      checkCapacityAdvisor();
+      updateVoucher();
+    }
+
+    function checkCapacityAdvisor() {
+      const warn = document.getElementById('capacity-warning');
+      const text = document.getElementById('capacity-warning-text');
+      const isEn = state.lang === 'en';
+      const needsMpv = state.vehicle === 'sedan' && (state.pax > 3 || state.lug28 > 2);
+
+      if (needsMpv) {
+        if (state.pax > 4) {
+          text.textContent = isEn
+            ? `Your party of ${state.pax} exceeds the 5-Seater limit. Please switch to the 9-Seater Spacious MPV.`
+            : `目前設定為 ${state.pax} 位乘客，已超出 5 人座乘載上限，請切換為「9 人座寬敞休旅車」。`;
+        } else {
+          text.textContent = isEn
+            ? `With ${state.pax} passengers and ${state.lug28} × 28" suitcases, we recommend switching to our 9-Seater MPV for ample space.`
+            : `目前設定為 ${state.pax} 位乘客與 ${state.lug28} 件 28 吋行李，建議切換「9 人座寬敞休旅車」以確保空間餘裕。`;
+        }
+        warn.classList.remove('hidden');
+      } else {
+        warn.classList.add('hidden');
+      }
+    }
+
+    function toggleVibe(id) {
+      if (state.vibes.has(id)) {
+        state.vibes.delete(id);
+      } else {
+        if (id === 'silent') state.vibes.delete('chat');
+        if (id === 'chat') state.vibes.delete('silent');
+        state.vibes.add(id);
+      }
+      renderVibeButtons();
+      updateVoucher();
+    }
+
+    // =========================================================================
+    // 8. Real-Time Transparent Pricing Calculation Engine
+    // =========================================================================
+    function calculatePricing() {
+      const isEn = state.lang === 'en';
+      const lines = [];
+      let total = 0;
+      let policyNote = '';
+      let routeLabel = '';
+
+      if (state.service === 'airport') {
+        const reg = airportRegions.find((r) => r.id === state.airportRegionId) || airportRegions[0];
+        const unitBase = state.vehicle === 'sedan' ? reg.sedan : reg.mpv;
+        const trips = state.airportMode === 'roundtrip' ? 2 : 1;
+        const mountainChecked = reg.mountain > 0 && document.getElementById('airport-mountain').checked;
+        const placardChecked = (state.airportMode === 'pickup' || state.airportMode === 'roundtrip') && document.getElementById('airport-placard').checked;
+
+        routeLabel = isEn ? reg.en : reg.zh;
+        if (mountainChecked) routeLabel += isEn ? ' (Mountain)' : '（含山區）';
+
+        const baseSubtotal = unitBase * trips;
+        total += baseSubtotal;
+        lines.push({
+          label: isEn
+            ? `Base Fare (${state.vehicle === 'sedan' ? '5-Seater' : '9-Seater'}${trips === 2 ? ' × Round-Trip' : ''})`
+            : `基礎車資（${state.vehicle === 'sedan' ? '5人座' : '9人座'}${trips === 2 ? ' × 雙向兩趟' : '單程'}）`,
+          shortLabel: isEn ? 'Base Fare' : '基礎車資',
+          subNote: isEn
+            ? `${state.vehicle === 'sedan' ? '5-Seater' : '9-Seater'}${trips === 2 ? ' × Round-Trip' : ''}`
+            : `${state.vehicle === 'sedan' ? '5人座' : '9人座'}${trips === 2 ? ' × 雙向兩趟' : ' 單程'}`,
+          amount: baseSubtotal
+        });
+
+        if (mountainChecked) {
+          const mCost = reg.mountain * trips;
+          total += mCost;
+          lines.push({
+            label: isEn
+              ? `Mountain Surcharge (${fmtNT(reg.mountain)}${trips === 2 ? ' × 2' : ''})`
+              : `山區加成（${fmtNT(reg.mountain)}${trips === 2 ? ' × 2 趟' : ''}）`,
+            shortLabel: isEn ? 'Mountain Fee' : '山區加成',
+            subNote: trips === 2 ? (isEn ? 'Round-Trip × 2' : '雙向 × 2 趟') : '',
+            amount: mCost
+          });
+        }
+
+        if (trips === 2) {
+          total -= 100;
+          lines.push({
+            label: isEn ? 'Round-Trip Bundle Discount' : '送機＋接機雙向優惠',
+            shortLabel: isEn ? 'Round-Trip Off' : '雙向優惠',
+            amount: -100,
+            isDiscount: true
+          });
+        }
+
+        if (state.seats > 0) {
+          const seatCost = state.seats * 100 * trips;
+          total += seatCost;
+          lines.push({
+            label: isEn
+              ? `Child Seat / Booster (${state.seats} × NT$100${trips === 2 ? ' × 2 trips' : ''})`
+              : `安全座椅／增高墊（${state.seats} 張 × NT$100${trips === 2 ? ' × 2 趟' : ''}）`,
+            shortLabel: isEn ? 'Child Seats' : '安全座椅',
+            subNote: isEn
+              ? `${state.seats} seat × ${trips === 2 ? '2 trips' : '1 trip'}`
+              : `${state.seats}張 × ${trips === 2 ? '2趟' : '單程'}`,
+            amount: seatCost
+          });
+        }
+
+        if (placardChecked) {
+          total += 200;
+          lines.push({
+            label: isEn ? 'Arrival Hall Placard Service' : '入境大廳舉牌接機服務',
+            shortLabel: isEn ? 'Placard Meet' : '舉牌接機',
+            amount: 200
+          });
+        }
+
+        policyNote = isEn
+          ? 'Waiting policy: Pick-up includes 90 min free after landing (+NT$300/30m); drop-off includes 15 min free (+NT$100/15m).'
+          : '超時等待費：接機落地免費等 90 分鐘（每 30 分 +NT$300）；送機免費等 15 分鐘（每 15 分 +NT$100）。';
+
+      } else if (state.service === 'concert') {
+        const list = concertCatalog[state.concertMode];
+        const route = list.find((r) => r.id === state.concertRouteId) || list[0];
+        routeLabel = isEn ? route.en : route.zh;
+
+        if (state.concertMode === 'p2p') {
+          const base = state.vehicle === 'sedan' ? route.sedan : route.mpv;
+          total += base;
+          lines.push({
+            label: isEn
+              ? `Point-to-Point (${state.vehicle === 'sedan' ? '5-Seater' : '9-Seater'})`
+              : `點對點專車（${state.vehicle === 'sedan' ? '5人座小車' : '9人座大車'}）`,
+            shortLabel: isEn ? 'Point-to-Point' : '點對點車資',
+            subNote: state.vehicle === 'sedan' ? (isEn ? '5-Seater' : '5人座小車') : (isEn ? '9-Seater' : '9人座大車'),
+            amount: base
+          });
+          policyNote = isEn
+            ? 'Direct intercity point-to-point transfer. Exact meeting spot coordinated via LINE.'
+            : '跨縣市點對點直達接送，散場順暢會合點將由管家於官方 LINE 事前確認。';
+
+        } else if (state.concertMode === 'charter') {
+          total += route.mpv;
+          lines.push({
+            label: isEn
+              ? `Event Charter 9-Seater (NT$${route.perPax}/pax, 8th Free)`
+              : `應援包車 9 人座（${route.perPax}/人，第 8 人免費）`,
+            shortLabel: isEn ? 'Event Charter' : '應援包車',
+            subNote: isEn ? `9-Seater · 8th Free` : `9人座｜第8人免費`,
+            amount: route.mpv
+          });
+          policyNote = isEn
+            ? 'Per-show flat rate regardless of duration. Scheduled pick-up & 60-min free post-show waiting.'
+            : '依場次計價、不分時數，指定時間上車，散場後免費等待 60 分鐘。';
+
+        } else {
+          const paxCost = route.perPax * state.pax;
+          total += paxCost;
+          lines.push({
+            label: isEn
+              ? `Fixed-Point Shared (${fmtNT(route.perPax)} × ${state.pax} pax)`
+              : `定點拼車票價（${fmtNT(route.perPax)} × ${state.pax} 位）`,
+            shortLabel: isEn ? 'Shared Ride' : '定點拼車',
+            subNote: isEn ? `NT$${route.perPax} × ${state.pax} pax` : `NT$${route.perPax}/人 × ${state.pax}位`,
+            amount: paxCost
+          });
+          policyNote = isEn
+            ? '9-Seater MPV shared shuttle. Departs once 7 passengers are confirmed.'
+            : '限定 9 人座大車，滿 7 人即發車；管家將於 LINE 協助確認同場次成團進度。';
+        }
+
+        if (state.seats > 0) {
+          const seatCost = state.seats * 100;
+          total += seatCost;
+          lines.push({
+            label: isEn
+              ? `Child Seat / Booster (${state.seats} × NT$100)`
+              : `安全座椅／增高墊（${state.seats} 張 × NT$100）`,
+            shortLabel: isEn ? 'Child Seats' : '安全座椅',
+            subNote: isEn ? `${state.seats} seat(s)` : `${state.seats}張`,
+            amount: seatCost
+          });
+        }
+
+      } else {
+        // Me-Time Hourly Rental
+        const hourlyRate = state.vehicle === 'sedan' ? 600 : 700;
+        const hoursSubtotal = hourlyRate * state.hours;
+        total += hoursSubtotal;
+
+        routeLabel = isEn
+          ? `${state.hours} hrs Hourly Chauffeur${state.cross > 0 ? ` + ${state.cross} Cross-County` : ' (Same City/County)'}`
+          : `${state.hours} 小時純附駕時租${state.cross > 0 ? ` ＋ 跨 ${state.cross} 縣市` : '（同縣市內）'}`;
+
+        lines.push({
+          label: isEn
+            ? `${state.vehicle === 'sedan' ? '5-Seater' : '9-Seater'} (${fmtNT(hourlyRate)}/hr × ${state.hours}h)`
+            : `${state.vehicle === 'sedan' ? '5人座小車' : '9人座大車'}（${fmtNT(hourlyRate)}/時 × ${state.hours} 小時）`,
+          shortLabel: isEn ? 'Hourly Fare' : '時租車資',
+          subNote: isEn
+            ? `NT$${hourlyRate}/hr × ${state.hours}h`
+            : `${state.vehicle === 'sedan' ? '5人座' : '9人座'} NT$${hourlyRate}×${state.hours}時`,
+          amount: hoursSubtotal
+        });
+
+        if (state.cross > 0) {
+          const crossCost = state.cross * 200;
+          total += crossCost;
+          lines.push({
+            label: isEn
+              ? `Cross-County Fee (${state.cross} × NT$200)`
+              : `跨縣市跨區費（跨 ${state.cross} 區 × NT$200）`,
+            shortLabel: isEn ? 'Cross-County' : '跨縣市費',
+            subNote: isEn ? `${state.cross} zone × NT$200` : `跨${state.cross}區 × NT$200`,
+            amount: crossCost
+          });
+        }
+
+        if (state.seats > 0) {
+          const seatCost = state.seats * 100;
+          total += seatCost;
+          lines.push({
+            label: isEn
+              ? `Child Seat / Booster (${state.seats} × NT$100)`
+              : `安全座椅／增高墊（${state.seats} 張 × NT$100）`,
+            shortLabel: isEn ? 'Child Seats' : '安全座椅',
+            subNote: isEn ? `${state.seats} seat(s)` : `${state.seats}張`,
+            amount: seatCost
+          });
+        }
+
+        policyNote = isEn
+          ? 'Pure chauffeur-driven hourly car rental (4-hr minimum). Cross-county fee is NT$200 per additional county.'
+          : '純附駕時租用車 4 小時起算（非旅遊套裝）；跨區費以跨縣市為基準，每跨一區加收 NT$200。';
+      }
+
+      return { lines, total, policyNote, routeLabel };
+    }
+
+    // =========================================================================
+    // 9. Live Voucher Rendering & Plaintext Generation
+    // =========================================================================
+    function getBookingSummary() {
+      const isEn = state.lang === 'en';
+      const pricing = calculatePricing();
+
+      const dateVal = document.getElementById('booking-date').value || (isEn ? 'TBD' : '待確認日期');
+      const timeVal = document.getElementById('booking-time').value || (isEn ? 'TBD' : '待確認時間');
+      const pickupVal = document.getElementById('pickup-loc').value.trim() || (isEn ? '(Pick-up address TBD)' : '（尚未填寫上車地點）');
+      const dropoffVal = document.getElementById('dropoff-loc').value.trim() || (isEn ? '(Drop-off address TBD)' : '（尚未填寫下車地點）');
+      const flightVal = document.getElementById('flight-no').value.trim().toUpperCase();
+      const returnDateVal = document.getElementById('return-date').value || (isEn ? 'TBD' : '待確認');
+      const returnTimeVal = document.getElementById('return-time').value || '';
+      const guestName = document.getElementById('guest-name').value.trim();
+      const guestPhone = document.getElementById('guest-phone').value.trim();
+      const guestNotes = document.getElementById('guest-notes').value.trim();
+
+      let serviceTitle = '';
+      let ribbonText = '';
+
+      if (state.service === 'airport') {
+        const modeMap = {
+          dropoff: isEn ? 'Drop-Off (To TPE)' : '送機（市區 → 桃園機場）',
+          pickup: isEn ? 'Pick-Up (From TPE)' : '接機（桃園機場 → 市區）',
+          roundtrip: isEn ? 'Round-Trip (-NT$100 Off)' : '送機＋接機雙向預約（現折 NT$100）'
+        };
+        serviceTitle = `${isEn ? '✈️ Taoyuan Airport' : '✈️ 桃園機場專車'}｜${modeMap[state.airportMode]}`;
+        if (state.airportMode === 'roundtrip') {
+          ribbonText = isEn
+            ? 'Round-Trip Bundle Applied: NT$ 100 Off + Proactive Flight Tracking'
+            : '已套用雙向預約現折 NT$ 100・接機含航班動態主動追蹤';
+        } else if (state.airportMode === 'pickup') {
+          ribbonText = isEn
+            ? 'Includes Proactive Flight Tracking & 90-Min Free Arrival Wait'
+            : '接機享航班動態主動追蹤・飛機實際落地免費等待 90 分鐘';
+        } else {
+          ribbonText = isEn
+            ? '24/7 Punctual Drop-Off · 15-Min Free Departure Waiting Included'
+            : '24H 準點送機・指定上車時間起免費等待 15 分鐘';
+        }
+      } else if (state.service === 'concert') {
+        const cMap = {
+          p2p: isEn ? 'A. Point-to-Point' : 'A. 點對點接送',
+          charter: isEn ? 'B. Event Charter (9-Seater)' : 'B. 應援包車（9人座）',
+          shared: isEn ? 'C. Fixed-Point Shared (9-Seater)' : 'C. 定點拼車（9人座）'
+        };
+        serviceTitle = `${isEn ? '🎤 Concert Shuttle' : '🎤 演唱會應援專車'}｜${cMap[state.concertMode]}`;
+        if (state.concertMode === 'charter') {
+          ribbonText = isEn
+            ? 'Per-Show Flat Rate · 8th Passenger Free · 60-Min Post-Show Wait'
+            : '依場次不分時數・滿車第 8 人免費・散場免費等待 60 分鐘';
+        } else if (state.concertMode === 'shared') {
+          ribbonText = isEn
+            ? '9-Seater Fixed-Point Shared Shuttle · Departs at 7 Passengers'
+            : '9 人座定點拼車專案・滿 7 人即出發';
+        } else {
+          ribbonText = isEn
+            ? 'Direct Intercity Point-to-Point Concert Transfer'
+            : '北中高跨縣市點對點直達接送';
+        }
+      } else {
+        serviceTitle = isEn
+          ? '🌿 Me-Time & Executive Chauffeur'
+          : '🌿 Me-Time 獨旅散心／商務禮賓';
+        ribbonText = isEn
+          ? 'Pure Chauffeur Hourly Rental (4h Min) · Not a Travel Agency Tour'
+          : '純附駕時租用車（4 小時起算・非旅行社套裝行程）';
+      }
+
+      const vehicleLabel = state.vehicle === 'sedan'
+        ? (isEn ? '5-Seater Comfort Sedan' : '5 人座質感轎車（小車）')
+        : (isEn ? '9-Seater Spacious MPV' : '9 人座寬敞休旅車（大車）');
+
+      const capacityLabel = isEn
+        ? `${state.pax} pax · ${state.lug28} × 28" bags, ${state.carry} carry-on${state.seats > 0 ? `, ${state.seats} child seat(s)` : ''}`
+        : `${state.pax} 位 ／ 28 吋行李 ${state.lug28} 件、隨身 ${state.carry} 件${state.seats > 0 ? `、安全座椅 ${state.seats} 張` : ''}`;
+
+      const vibesList = vibeOptions
+        .filter((v) => state.vibes.has(v.id))
+        .map((v) => (isEn ? v.en : v.zh));
+      const vibesText = vibesList.length > 0
+        ? vibesList.join(isEn ? ', ' : '、')
+        : (isEn ? 'Standard smoke-free cabin' : '維持無菸清新車室');
+
+      return {
+        serviceTitle,
+        ribbonText,
+        vehicleLabel,
+        datetime: `${dateVal} ${timeVal}`,
+        showReturn: state.service === 'airport' && state.airportMode === 'roundtrip',
+        returnDatetime: `${returnDateVal} ${returnTimeVal}`.trim(),
+        showFlight: state.service === 'airport' && (state.airportMode === 'pickup' || state.airportMode === 'roundtrip') && flightVal.length > 0,
+        flightVal,
+        pickupVal,
+        dropoffVal,
+        capacityLabel,
+        vibesList,
+        vibesText,
+        guestName,
+        guestPhone,
+        guestNotes,
+        pricing
+      };
+    }
+
+    function updateVoucher() {
+      const s = getBookingSummary();
+      const isEn = state.lang === 'en';
+      const dict = i18n[state.lang];
+
+      document.getElementById('voucher-ribbon-text').textContent = s.ribbonText;
+      document.getElementById('v-service').textContent = s.serviceTitle;
+      document.getElementById('v-route').textContent = s.pricing.routeLabel;
+      document.getElementById('v-vehicle').textContent = s.vehicleLabel;
+      document.getElementById('v-datetime').textContent = s.datetime;
+
+      const returnRow = document.getElementById('v-return-row');
+      returnRow.classList.toggle('hidden', !s.showReturn);
+      if (s.showReturn) document.getElementById('v-return').textContent = s.returnDatetime;
+
+      const flightRow = document.getElementById('v-flight-row');
+      flightRow.classList.toggle('hidden', !s.showFlight);
+      if (s.showFlight) {
+        document.getElementById('v-flight').textContent = `${s.flightVal}${isEn ? ' (Tracked)' : '（主動追蹤）'}`;
+      }
+
+      document.getElementById('v-pickup').textContent = s.pickupVal;
+      document.getElementById('v-dropoff').textContent = s.dropoffVal;
+      document.getElementById('v-capacity').textContent = s.capacityLabel;
+
+      const vibesContainer = document.getElementById('v-vibes');
+      if (s.vibesList.length > 0) {
+        vibesContainer.innerHTML = s.vibesList.map((v) => `
+          <span class="px-2.5 py-1 rounded-sm text-[11px] bg-[#FDFCF9]/88 border border-[#8D5E64]/35 text-[#382629] font-medium">${v}</span>
+        `).join('');
+      } else {
+        vibesContainer.innerHTML = `<span class="text-xs text-[#6D585C]">${dict.noVibeNote}</span>`;
+      }
+
+      const vGuest = document.getElementById('v-guest');
+      const vPhone = document.getElementById('v-phone');
+      if (s.guestName) {
+        vGuest.textContent = s.guestName;
+        vGuest.className = 'text-[#382629] font-medium';
+      } else {
+        vGuest.textContent = dict.pendingRequired;
+        vGuest.className = 'text-[#B44C57]/80 italic';
+      }
+
+      if (s.guestPhone) {
+        vPhone.textContent = s.guestPhone;
+        vPhone.className = 'text-[#382629] font-mono font-medium';
+      } else {
+        vPhone.textContent = dict.pendingRequired;
+        vPhone.className = 'text-[#B44C57]/80 italic';
+      }
+
+      document.getElementById('v-notes-wrap').classList.toggle('hidden', !s.guestNotes);
+      if (s.guestNotes) document.getElementById('v-notes').textContent = s.guestNotes;
+
+      // Render Live Transparent Price Breakdown
+      const priceLinesEl = document.getElementById('price-lines');
+      priceLinesEl.innerHTML = s.pricing.lines.map((line) => {
+        const sign = line.amount < 0 ? '−' : '';
+        const valText = `${sign}${fmtNT(Math.abs(line.amount))}`;
+        const cls = line.isDiscount ? 'text-[#8A6E3B] font-medium' : 'text-[#382629]';
+        return `
+          <div class="flex items-start justify-between gap-3">
+            <span>${line.label}</span>
+            <span class="font-mono tabular-nums shrink-0 ${cls}">${valText}</span>
+          </div>`;
+      }).join('');
+
+      document.getElementById('price-total').textContent = fmtNT(s.pricing.total);
+      document.getElementById('price-policy-note').textContent = s.pricing.policyNote;
+      document.getElementById('plaintext-output').value = buildPlaintext(s);
+    }
+
+    function buildPlaintext(s) {
+      const isEn = state.lang === 'en';
+      const sep = '────────────';
+      const fmtCompactNT = (n) => `NT$${Number(n).toLocaleString('en-US')}`;
+      const fmtLineDate = (dt) => dt.replace(/-/g, '/');
+
+      // Concise service & vehicle strings engineered to stay on 1 clean line on iPhone & Android LINE
+      let shortService = '';
+      if (state.service === 'airport') {
+        const m = {
+          dropoff: isEn ? 'Airport (Drop-Off)' : '桃園機場（送機）',
+          pickup: isEn ? 'Airport (Pick-Up)' : '桃園機場（接機）',
+          roundtrip: isEn ? 'Airport (Round-Trip)' : '桃園機場（雙向）'
+        };
+        shortService = m[state.airportMode];
+      } else if (state.service === 'concert') {
+        const m = {
+          p2p: isEn ? 'Concert (Point-to-Point)' : '演唱會（點對點）',
+          charter: isEn ? 'Concert (9P Charter)' : '演唱會（應援包車）',
+          shared: isEn ? 'Concert (Shared Ride)' : '演唱會（定點拼車）'
+        };
+        shortService = m[state.concertMode];
+      } else {
+        shortService = isEn ? 'Me-Time Hourly Chauffeur' : '謐旅純附駕時租';
+      }
+
+      const shortVehicle = state.vehicle === 'sedan'
+        ? (isEn ? '5-Seater Sedan' : '5人座質感轎車')
+        : (isEn ? '9-Seater MPV' : '9人座寬敞休旅車');
+
+      const shortRoute = (() => {
+        if (state.service === 'airport') {
+          const reg = airportRegions.find((r) => r.id === state.airportRegionId) || airportRegions[0];
+          const base = (isEn ? reg.en : reg.zh).split('（')[0].split(' (')[0];
+          const mChecked = reg.mountain > 0 && document.getElementById('airport-mountain').checked;
+          return base + (mChecked ? (isEn ? ' (Mtn)' : '（山區）') : '');
+        }
+        if (state.service === 'concert') {
+          const list = concertCatalog[state.concertMode];
+          const route = list.find((r) => r.id === state.concertRouteId) || list[0];
+          return (isEn ? route.en : route.zh).split('（')[0].split('｜')[0].split(' (')[0];
+        }
+        return isEn
+          ? `${state.hours}h${state.cross > 0 ? ` + ${state.cross} Zone` : ''}`
+          : `${state.hours}小時${state.cross > 0 ? `（跨${state.cross}縣市）` : '（同縣市）'}`;
+      })();
+
+      const shortVibes = vibeOptions
+        .filter((v) => state.vibes.has(v.id))
+        .map((v) => {
+          if (v.id === 'silent') return isEn ? 'Silent Ride' : '全車零尬聊';
+          return isEn ? v.en : v.zh;
+        })
+        .join(isEn ? ', ' : '、') || (isEn ? 'Smoke-free cabin' : '無菸清新車室');
+
+      const bagsText = isEn
+        ? `28"×${state.lug28}, Small×${state.carry}`
+        : `28吋×${state.lug28}、隨身×${state.carry}`;
+
+      const lines = isEn
+        ? [
+            '【MeTrip Taiwan】',
+            'Private Transfer Quote',
+            `Ref: ${state.refCode}`,
+            sep,
+            `▸ Service: ${shortService}`,
+            `▸ Plan: ${shortRoute}`,
+            `▸ Vehicle: ${shortVehicle}`,
+            `▸ Date: ${fmtLineDate(s.datetime)}`
+          ]
+        : [
+            '【MeTrip Taiwan】',
+            '謐旅行程服務｜預約報價單',
+            `編號：${state.refCode}`,
+            sep,
+            `▸ 服務：${shortService}`,
+            `▸ 方案：${shortRoute}`,
+            `▸ 車款：${shortVehicle}`,
+            `▸ ${s.showReturn ? '去程' : '時間'}：${fmtLineDate(s.datetime)}`
+          ];
+
+      if (s.showReturn) {
+        lines.push(isEn
+          ? `▸ Return: ${fmtLineDate(s.returnDatetime)}`
+          : `▸ 回程：${fmtLineDate(s.returnDatetime)}`);
+      }
+      if (s.showFlight) {
+        lines.push(isEn
+          ? `▸ Flight: ${s.flightVal}`
+          : `▸ 班機：${s.flightVal}`);
+      }
+
+      lines.push(isEn ? `▸ From: ${s.pickupVal}` : `▸ 上車：${s.pickupVal}`);
+      lines.push(isEn ? `▸ To: ${s.dropoffVal}` : `▸ 下車：${s.dropoffVal}`);
+      lines.push(isEn ? `▸ Guests: ${state.pax} pax` : `▸ 人數：${state.pax} 位`);
+      lines.push(isEn ? `▸ Bags: ${bagsText}` : `▸ 行李：${bagsText}`);
+      if (state.seats > 0) {
+        lines.push(isEn ? `▸ Seats: ${state.seats} child seat(s)` : `▸ 座椅：${state.seats} 張`);
+      }
+      lines.push(isEn ? `▸ Vibe: ${shortVibes}` : `▸ 氛圍：${shortVibes}`);
+      if (s.guestName) lines.push(isEn ? `▸ Name: ${s.guestName}` : `▸ 稱呼：${s.guestName}`);
+      if (s.guestPhone) lines.push(isEn ? `▸ Phone: ${s.guestPhone}` : `▸ 電話：${s.guestPhone}`);
+      if (s.guestNotes) lines.push(isEn ? `▸ Notes: ${s.guestNotes}` : `▸ 備註：${s.guestNotes}`);
+
+      lines.push(sep);
+      lines.push(isEn ? '【Price Breakdown】' : '【報價明細】');
+      s.pricing.lines.forEach((l) => {
+        const sign = l.amount < 0 ? '-' : '';
+        const amtStr = `${sign}${fmtCompactNT(Math.abs(l.amount))}`;
+        const shortName = l.shortLabel || l.label;
+        lines.push(`• ${shortName}${isEn ? ': ' : '：'}${amtStr}`);
+        if (l.subNote) {
+          lines.push(`  (${l.subNote})`);
+        }
+      });
+      lines.push(isEn
+        ? `★ Total: ${fmtCompactNT(s.pricing.total)}`
+        : `★ 總金額：${fmtCompactNT(s.pricing.total)}`);
+      lines.push(sep);
+      lines.push(isEn
+        ? 'Please confirm availability!'
+        : '請協助確認檔期與派車，謝謝！');
+
+      return lines.join('\n');
+    }
+
+    // =========================================================================
+    // 10. Required Field Validation, Copy & Toast Utilities
+    // =========================================================================
+    function clearFieldError(el) {
+      if (el) el.classList.remove('input-error');
+      const banner = document.getElementById('form-error-banner');
+      if (banner && document.querySelectorAll('.input-error').length === 0) {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function validateRequiredFields() {
+      const isEn = state.lang === 'en';
+      const checks = [
+        { id: 'booking-date', label: isEn ? 'Transfer Date' : '用車日期' },
+        { id: 'booking-time', label: isEn ? 'Pick-Up Time' : '上車時間' }
+      ];
+
+      if (state.service === 'airport' && state.airportMode === 'roundtrip') {
+        checks.push({ id: 'return-date', label: isEn ? 'Return Date' : '回程接機日期' });
+        checks.push({ id: 'return-time', label: isEn ? 'Return Time' : '回程接機時間' });
+      }
+
+      checks.push(
+        { id: 'pickup-loc', label: isEn ? 'Pick-Up Address' : '上車地點' },
+        { id: 'dropoff-loc', label: isEn ? 'Drop-Off Address' : '下車地點' },
+        { id: 'guest-name', label: isEn ? 'Contact Name' : '聯絡稱呼' },
+        { id: 'guest-phone', label: isEn ? 'Contact Phone' : '聯絡電話', isPhone: true }
+      );
+
+      document.querySelectorAll('.input-error').forEach((el) => el.classList.remove('input-error'));
+
+      const missing = [];
+      let firstInvalid = null;
+      let phoneFormatError = false;
+
+      for (const item of checks) {
+        const el = document.getElementById(item.id);
+        const val = (el.value || '').trim();
+        if (!val) {
+          el.classList.add('input-error');
+          missing.push(item.label);
+          if (!firstInvalid) firstInvalid = el;
+        } else if (item.isPhone) {
+          const digits = val.replace(/\D/g, '');
+          if (digits.length < 8) {
+            el.classList.add('input-error');
+            phoneFormatError = true;
+            if (!firstInvalid) firstInvalid = el;
+          }
+        }
+      }
+
+      const banner = document.getElementById('form-error-banner');
+      const bannerText = document.getElementById('form-error-text');
+
+      if (missing.length > 0 || phoneFormatError) {
+        const parts = [];
+        if (missing.length > 0) {
+          parts.push(isEn
+            ? `Please complete required field(s): ${missing.join(', ')}`
+            : `請先填寫必填項目：${missing.join('、')}`);
+        }
+        if (phoneFormatError) {
+          parts.push(i18n[state.lang].errInvalidPhone);
+        }
+        const msg = parts.join(isEn ? ' · ' : '；');
+        bannerText.textContent = msg;
+        banner.classList.remove('hidden');
+        showToast(msg);
+        if (firstInvalid) {
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => firstInvalid.focus(), 250);
+        }
+        return false;
+      }
+
+      banner.classList.add('hidden');
+      return true;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3400);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyBookingText() {
+      if (!validateRequiredFields()) return;
+
+      const text = buildPlaintext(getBookingSummary());
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (e) {
+          copied = fallbackCopy(text);
+        }
+      } else {
+        copied = fallbackCopy(text);
+      }
+
+      const dict = i18n[state.lang];
+      const label = document.getElementById('copy-btn-label');
+      if (copied) {
+        label.textContent = dict.copyBtnDone;
+        showToast(dict.toastCopiedSlip);
+        setTimeout(() => {
+          label.textContent = i18n[state.lang].copyBtn;
+        }, 2800);
+      } else {
+        document.getElementById('plaintext-box').classList.remove('hidden');
+        document.getElementById('plaintext-output').select();
+        showToast(dict.toastManualCopy);
+      }
+    }
+
+    async function copyEmail() {
+      const email = 'concierge@metriptw.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(email);
+          showToast(i18n[state.lang].toastCopiedEmail);
+          return;
+        } catch (e) {}
+      }
+      fallbackCopy(email);
+      showToast(i18n[state.lang].toastCopiedEmail);
+    }
+
+    function togglePlaintext() {
+      document.getElementById('plaintext-box').classList.toggle('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
