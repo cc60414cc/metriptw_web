@@ -478,6 +478,80 @@
     </div>
   </section>
 
+  <!-- SECTION 1.5: DYNAMIC CONCERT & PROMOTIONS BANNER CAROUSEL (2nd Band) -->
+  <!-- =========================================================================
+       【行銷企劃更換 Banner 說明】
+       日後若需更換演唱會或促銷活動橫幅，只需將圖片放入 assets/banners/ 資料夾，
+       並於下方 HTML 的 .promo-slide 區塊修改 <img src="..."> 與 <a href="..."> 即可！
+       建議圖片尺寸：1600 × 660 px（JPG，小於 400 KB）。
+       ========================================================================= -->
+  <section id="promotions" class="surface-ivory-soft py-14 lg:py-20 border-b border-[#A48D6B]/25">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Header -->
+      <div class="max-w-2xl mx-auto text-center space-y-3 mb-10 lg:mb-12">
+        <p class="font-en-luxury text-xs sm:text-sm tracking-[0.28em] uppercase text-[#846E4E]">Featured Events &amp; Privileges</p>
+        <h2 data-i18n="promoHeading" class="font-serif-editorial text-2xl sm:text-4xl text-[#3E2C2F] tracking-[0.08em] font-medium">近期演唱會與限定禮遇</h2>
+        <div class="divider-ornament max-w-[200px] mx-auto pt-1">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="11.5" stroke="#8B5D63" stroke-width="1.35" stroke-dasharray="2.6 2.3"/>
+            <path d="M14 5.5L16.3 11.7L22.5 14L16.3 16.3L14 22.5L11.7 16.3L5.5 14L11.7 11.7L14 5.5Z" fill="#A48D6B"/>
+          </svg>
+        </div>
+        <p data-i18n="promoIntro" class="text-sm sm:text-base text-[#6C565A] leading-relaxed pt-2">
+          掌握最新熱門演唱會應援專車檔期與品牌限定禮遇。點擊下方活動橫幅，即可直接前往專屬互動式預約單試算。
+        </p>
+      </div>
+
+      <!-- Dynamic Carousel Frame -->
+      <div id="promo-carousel" class="relative rounded-2xl overflow-hidden border-[1.5px] border-[#A48D6B] shadow-lg bg-[#362828] group"
+           onmouseenter="pausePromoAuto()" onmouseleave="resumePromoAuto()">
+        <div id="promo-track" class="flex transition-transform duration-700 ease-out">
+          <!-- Slide 1: Concert Shuttle -->
+          <a href="booking.html?service=concert" class="promo-slide w-full shrink-0 block focus:outline-none">
+            <img src="assets/banners/banner-concert-shuttle.jpg"
+                 alt="演唱會應援專車・優雅的雙向奔赴｜9人座包車第8人免費、散場免費等60分鐘"
+                 class="w-full h-auto block object-cover" />
+          </a>
+
+          <!-- Slide 2: 1212 Opening Airport Privilege -->
+          <a href="booking.html?service=airport" class="promo-slide w-full shrink-0 block focus:outline-none">
+            <img src="assets/banners/banner-1212-opening.jpg"
+                 alt="《1212，齊步走》機場雙向同行禮｜送機＋接機同步預約現折 NT$100"
+                 class="w-full h-auto block object-cover" />
+          </a>
+        </div>
+
+        <!-- Prev / Next Arrows -->
+        <button type="button" onclick="stepPromo(-1)" aria-label="上一則活動"
+                class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#362828]/65 hover:bg-[#82565B] text-[#F2ECEB] border border-[#A38B67]/80 flex items-center justify-center backdrop-blur-xs transition-all">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <button type="button" onclick="stepPromo(1)" aria-label="下一則活動"
+                class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#362828]/65 hover:bg-[#82565B] text-[#F2ECEB] border border-[#A38B67]/80 flex items-center justify-center backdrop-blur-xs transition-all">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+        <!-- Dots Indicator -->
+        <div id="promo-dots" class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#362828]/60 backdrop-blur-xs border border-[#A38B67]/50">
+          <button type="button" onclick="goPromo(0)" aria-label="切換至第 1 則活動" class="promo-dot w-6 h-2 rounded-full bg-[#F2ECEB] transition-all"></button>
+          <button type="button" onclick="goPromo(1)" aria-label="切換至第 2 則活動" class="promo-dot w-2 h-2 rounded-full bg-[#F2ECEB]/45 hover:bg-[#F2ECEB]/80 transition-all"></button>
+        </div>
+      </div>
+
+      <!-- Direct CTA to Dedicated Booking Subpage -->
+      <div class="mt-9 text-center">
+        <a href="booking.html" class="btn-rose inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg text-sm sm:text-base font-medium tracking-[0.1em] shadow-sm">
+          <span data-i18n="promoCtaBtn">前往專屬分頁・30 秒即時試算與預約</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- SECTION 2: CORE SERVICES -->
   <section id="services" class="surface-ivory-soft py-20 lg:py-28">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -848,79 +922,6 @@
     </div>
   </section>
 
-  <!-- SECTION 4: DYNAMIC CONCERT & PROMOTIONS BANNER CAROUSEL -->
-  <!-- =========================================================================
-       【行銷企劃更換 Banner 說明】
-       日後若需更換演唱會或促銷活動橫幅，只需將圖片放入 assets/banners/ 資料夾，
-       並於下方 HTML 的 .promo-slide 區塊修改 <img src="..."> 與 <a href="..."> 即可！
-       建議圖片尺寸：1600 × 660 px（JPG，小於 400 KB）。
-       ========================================================================= -->
-  <section id="promotions" class="surface-ivory-soft py-20 lg:py-28">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <!-- Header -->
-      <div class="max-w-2xl mx-auto text-center space-y-3 mb-10 lg:mb-12">
-        <p class="font-en-luxury text-xs sm:text-sm tracking-[0.28em] uppercase text-[#846E4E]">Featured Events &amp; Privileges</p>
-        <h2 data-i18n="promoHeading" class="font-serif-editorial text-2xl sm:text-4xl text-[#3E2C2F] tracking-[0.08em] font-medium">近期演唱會與限定禮遇</h2>
-        <div class="divider-ornament max-w-[200px] mx-auto pt-1">
-          <svg class="w-5 h-5 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <circle cx="14" cy="14" r="11.5" stroke="#8B5D63" stroke-width="1.35" stroke-dasharray="2.6 2.3"/>
-            <path d="M14 5.5L16.3 11.7L22.5 14L16.3 16.3L14 22.5L11.7 16.3L5.5 14L11.7 11.7L14 5.5Z" fill="#A48D6B"/>
-          </svg>
-        </div>
-        <p data-i18n="promoIntro" class="text-sm sm:text-base text-[#6C565A] leading-relaxed pt-2">
-          掌握最新熱門演唱會應援專車檔期與品牌限定禮遇。點擊下方活動橫幅，即可直接前往專屬互動式預約單試算。
-        </p>
-      </div>
-
-      <!-- Dynamic Carousel Frame -->
-      <div id="promo-carousel" class="relative rounded-2xl overflow-hidden border-[1.5px] border-[#A48D6B] shadow-lg bg-[#362828] group"
-           onmouseenter="pausePromoAuto()" onmouseleave="resumePromoAuto()">
-        <div id="promo-track" class="flex transition-transform duration-700 ease-out">
-          <!-- Slide 1: Concert Shuttle -->
-          <a href="booking.html?service=concert" class="promo-slide w-full shrink-0 block focus:outline-none">
-            <img src="assets/banners/banner-concert-shuttle.jpg"
-                 alt="演唱會應援專車・優雅的雙向奔赴｜9人座包車第8人免費、散場免費等60分鐘"
-                 class="w-full h-auto block object-cover" />
-          </a>
-
-          <!-- Slide 2: 1212 Opening Airport Privilege -->
-          <a href="booking.html?service=airport" class="promo-slide w-full shrink-0 block focus:outline-none">
-            <img src="assets/banners/banner-1212-opening.jpg"
-                 alt="《1212，齊步走》機場雙向同行禮｜送機＋接機同步預約現折 NT$100"
-                 class="w-full h-auto block object-cover" />
-          </a>
-        </div>
-
-        <!-- Prev / Next Arrows -->
-        <button type="button" onclick="stepPromo(-1)" aria-label="上一則活動"
-                class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#362828]/65 hover:bg-[#82565B] text-[#F2ECEB] border border-[#A38B67]/80 flex items-center justify-center backdrop-blur-xs transition-all">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-          </svg>
-        </button>
-        <button type="button" onclick="stepPromo(1)" aria-label="下一則活動"
-                class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#362828]/65 hover:bg-[#82565B] text-[#F2ECEB] border border-[#A38B67]/80 flex items-center justify-center backdrop-blur-xs transition-all">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-          </svg>
-        </button>
-
-        <!-- Dots Indicator -->
-        <div id="promo-dots" class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#362828]/60 backdrop-blur-xs border border-[#A38B67]/50">
-          <button type="button" onclick="goPromo(0)" aria-label="切換至第 1 則活動" class="promo-dot w-6 h-2 rounded-full bg-[#F2ECEB] transition-all"></button>
-          <button type="button" onclick="goPromo(1)" aria-label="切換至第 2 則活動" class="promo-dot w-2 h-2 rounded-full bg-[#F2ECEB]/45 hover:bg-[#F2ECEB]/80 transition-all"></button>
-        </div>
-      </div>
-
-      <!-- Direct CTA to Dedicated Booking Subpage -->
-      <div class="mt-9 text-center">
-        <a href="booking.html" class="btn-rose inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg text-sm sm:text-base font-medium tracking-[0.1em] shadow-sm">
-          <span data-i18n="promoCtaBtn">前往專屬分頁・30 秒即時試算與預約</span>
-          <span>→</span>
-        </a>
-      </div>
-    </div>
-  </section>
 
   <!-- FOOTER -->
   <footer class="bg-[#F4EEEF] text-[#3E2C2F] border-t-2 border-[#A48D6B]/50">
