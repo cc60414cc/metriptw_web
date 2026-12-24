@@ -299,6 +299,10 @@
             <span data-i18n="navHomeFull">官網首頁</span>
             <span class="text-[#A48D6B] text-xs">✦</span>
           </a>
+          <a href="tamsui-1314.html" class="mobile-nav-link flex items-center justify-between py-2.5 px-3.5 rounded-lg hover:bg-[#FFFFFF]/70 text-[#3E2C2F] transition-colors">
+            <span data-i18n="navTamsuiFull">2027 淡水 1314 煙火散場專車</span>
+            <span class="text-[#8B5D63] text-xs">✦</span>
+          </a>
           <a href="booking.html" class="mobile-nav-link flex items-center justify-between py-2.5 px-3.5 rounded-lg hover:bg-[#FFFFFF]/70 text-[#3E2C2F] transition-colors">
             <span data-i18n="navBookingFull">互動式預約與價格試算</span>
             <span class="text-[#A48D6B] text-xs">→</span>
@@ -506,14 +510,21 @@
       <div id="promo-carousel" class="relative rounded-2xl overflow-hidden border-[1.5px] border-[#A48D6B] shadow-lg bg-[#362828] group"
            onmouseenter="pausePromoAuto()" onmouseleave="resumePromoAuto()">
         <div id="promo-track" class="flex transition-transform duration-700 ease-out">
-          <!-- Slide 1: Concert Shuttle -->
+          <!-- Slide 1: 2027 Tamsui 1314 NYE Fireworks Shuttle -->
+          <a href="tamsui-1314.html" class="promo-slide w-full shrink-0 block focus:outline-none">
+            <img src="assets/banners/banner-tamsui-1314.jpg"
+                 alt="2027 淡水 1314 跨河煙火・散場定點接駁專車｜雙北早鳥 NT$450、台中三站直達 NT$980，9 人座包車第 8 人免費"
+                 class="w-full h-auto block object-cover" />
+          </a>
+
+          <!-- Slide 2: Concert Shuttle -->
           <a href="booking.html?service=concert" class="promo-slide w-full shrink-0 block focus:outline-none">
             <img src="assets/banners/banner-concert-shuttle.jpg"
                  alt="演唱會應援專車・優雅的雙向奔赴｜9人座包車第8人免費、散場免費等60分鐘"
                  class="w-full h-auto block object-cover" />
           </a>
 
-          <!-- Slide 2: 1212 Opening Airport Privilege -->
+          <!-- Slide 3: 1212 Opening Airport Privilege -->
           <a href="booking.html?service=airport" class="promo-slide w-full shrink-0 block focus:outline-none">
             <img src="assets/banners/banner-1212-opening.jpg"
                  alt="《1212，齊步走》機場雙向同行禮｜送機＋接機同步預約現折 NT$100"
@@ -539,12 +550,18 @@
         <div id="promo-dots" class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#362828]/60 backdrop-blur-xs border border-[#A38B67]/50">
           <button type="button" onclick="goPromo(0)" aria-label="切換至第 1 則活動" class="promo-dot w-6 h-2 rounded-full bg-[#F2ECEB] transition-all"></button>
           <button type="button" onclick="goPromo(1)" aria-label="切換至第 2 則活動" class="promo-dot w-2 h-2 rounded-full bg-[#F2ECEB]/45 hover:bg-[#F2ECEB]/80 transition-all"></button>
+          <button type="button" onclick="goPromo(2)" aria-label="切換至第 3 則活動" class="promo-dot w-2 h-2 rounded-full bg-[#F2ECEB]/45 hover:bg-[#F2ECEB]/80 transition-all"></button>
         </div>
       </div>
 
-      <!-- Direct CTA to Dedicated Booking Subpage -->
-      <div class="mt-9 text-center">
-        <a href="booking.html" class="btn-rose inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg text-sm sm:text-base font-medium tracking-[0.1em] shadow-sm">
+      <!-- Direct CTAs to Dedicated Booking Subpages -->
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+        <a href="tamsui-1314.html" class="btn-rose inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg text-sm sm:text-base font-medium tracking-[0.1em] shadow-sm">
+          <span>✦</span>
+          <span data-i18n="promoTamsuiCtaBtn">預約 2027 淡水 1314 煙火散場專車</span>
+          <span>→</span>
+        </a>
+        <a href="booking.html" class="btn-outline-boutique inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg text-sm sm:text-base font-medium tracking-[0.1em] shadow-sm">
           <span data-i18n="promoCtaBtn">前往專屬分頁・30 秒即時試算與預約</span>
           <span>→</span>
         </a>
@@ -947,6 +964,7 @@
           <ul class="space-y-2 text-sm text-[#4C383B]">
             <li><a href="#services" data-i18n="navServicesFull" class="hover:text-[#846E4E] transition-colors">核心服務項目</a></li>
             <li><a href="#fleet-guide" data-i18n="navFleetFull" class="hover:text-[#846E4E] transition-colors">5/9 人座與行李空間</a></li>
+            <li><a href="tamsui-1314.html" data-i18n="navTamsuiFull" class="text-[#8B5D63] font-medium hover:text-[#764C52] transition-colors">2027 淡水 1314 煙火散場專車</a></li>
             <li><a href="booking.html" data-i18n="navBookingFull" class="hover:text-[#846E4E] transition-colors">互動式預約與價格試算</a></li>
             <li><a href="terms.html" data-i18n="navTermsFull" class="hover:text-[#846E4E] transition-colors">服務條款與安心保證</a></li>
             <li><a href="faq.html" data-i18n="navFaqFull" class="hover:text-[#846E4E] transition-colors">常見問題 FAQ</a></li>
@@ -1006,11 +1024,13 @@
         navTagline: 'metriptw.com · 嚴選交通預約管家',
         navMenuLabel: '選單',
         navHomeFull: '官網首頁',
+        navTamsuiFull: '2027 淡水 1314 煙火散場專車',
         navPromoFull: '演唱會與限定禮遇公告',
         footerPhoneLbl: '聯絡電話',
         toastCopiedPhone: '已複製電話 0936790629',
         promoHeading: '近期演唱會與限定禮遇',
         promoIntro: '掌握最新熱門演唱會應援專車檔期與品牌限定禮遇。點擊下方活動橫幅，即可直接前往專屬互動式預約單試算。',
+        promoTamsuiCtaBtn: '預約 2027 淡水 1314 煙火散場專車',
         promoCtaBtn: '前往專屬分頁・30 秒即時試算與預約',
         navServices: '核心服務',
         navFleet: '車款與空間',
@@ -1205,11 +1225,13 @@
         navTagline: 'metriptw.com · Private Transfer Concierge',
         navMenuLabel: 'Menu',
         navHomeFull: 'Home',
+        navTamsuiFull: '2027 Tamsui 1314 Fireworks Shuttle',
         navPromoFull: 'Concerts & Promotions',
         footerPhoneLbl: 'Concierge Phone',
         toastCopiedPhone: 'Copied phone 0936790629',
         promoHeading: 'Featured Concerts & Promotions',
         promoIntro: 'Explore upcoming concert shuttle schedules and seasonal privileges. Click any banner below to open our dedicated interactive quote calculator.',
+        promoTamsuiCtaBtn: 'Reserve 2027 Tamsui 1314 Fireworks Shuttle',
         promoCtaBtn: 'Open Instant Quote & Reservation Page',
         navServices: 'Services',
         navFleet: 'Fleet & Space',
